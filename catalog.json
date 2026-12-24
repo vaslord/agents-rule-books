@@ -1,12 +1,7 @@
 {
-  "testing/strategy": "Choosing a test level or reviewing test coverage",
-  "testing/expectations": "Defining expected behavior or changing assertions",
-  "testing/e2e": "Changing or testing a critical user journey through a UI or public API",
-  "testing/domain-contracts": "Changing or testing business rules behind a module's public interface",
-  "testing/transactions": "Verifying behavior that depends on database transactions",
-  "testing/service-contracts": "Changing, testing, or releasing an interface between independently deployed services",
-  "delivery/feature-flags": "Introducing new behavior behind a release flag or testing the switch",
-  "delivery/migrations": "Changing a database schema while older versions may still run",
-  "delivery/rollout": "Planning, monitoring, or handing off a release or rollback",
-  "workflow/verification": "Verifying a change and reporting results before handoff"
+  "dev": "Software development, testing, data migrations, and releases",
+  "design": "Interface design, accessibility, and visual review",
+  "copywriting": "Marketing copy, product positioning, and editing",
+  "docs": "User guides, product facts, and documentation review",
+  "research": "Web research and design references for a project brief"
 }

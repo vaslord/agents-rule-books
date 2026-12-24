@@ -1,4 +1,4 @@
-"""Offline checks for the catalog and the project files an agent receives."""
+"""Offline checks for domain catalogs, source attribution and project output."""
 
 import json
 import re
@@ -9,7 +9,19 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+DOMAINS = ROOT / "domains"
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+INDEX = json.loads(read(ROOT / "catalog.json"))
+CATALOG = {
+    f"{domain}/{key}": trigger
+    for domain in INDEX
+    for key, trigger in json.loads(read(DOMAINS / domain / "catalog.json")).items()
+}
 
 
 def assemble(dest, *ids):
@@ -20,46 +32,81 @@ def assemble(dest, *ids):
 
 
 class LibraryTests(unittest.TestCase):
-    def test_catalog_and_sources(self):
-        rules = ROOT / "rules"
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertEqual(set(rules.rglob("*.md")), {rules / f"{key}.md" for key in CATALOG})
+    def test_domain_catalogs_and_sources(self):
+        self.assertEqual(set(INDEX), {p.name for p in DOMAINS.iterdir() if p.is_dir()})
+        readme = read(ROOT / "README.md")
+        for domain in INDEX:
+            folder = DOMAINS / domain
+            self.assertIn(f"(domains/{domain}/SKILLS.md)", readme)
+            self.assertIn("https://", read(folder / "SKILLS.md"))
+            self.assertTrue(any((folder / "rules").rglob("*.md")))
+        files = set()
         for key, trigger in CATALOG.items():
             with self.subTest(rule=key):
+                domain, name = key.split("/", 1)
+                path = DOMAINS / domain / "rules" / (name + ".md")
+                files.add(path)
                 self.assertTrue(trigger.strip())
-                self.assertIn(f"[{key}](rules/{key}.md)", readme)
-                body = (rules / f"{key}.md").read_text(encoding="utf-8")
+                body = read(path)
                 self.assertRegex(body, r"Sources reviewed \d{4}-\d{2}-\d{2}\.")
-                sources = set(re.findall(r"^\[([\w-]+)\]: https://\S+$", body, re.M))
+                sources = dict(re.findall(r"^\[([\w-]+)\]: (\S+)$", body, re.M))
+                for url in sources.values():
+                    if not url.startswith("https://"):
+                        self.assertTrue((path.parent / url).is_file(), url)
                 directives = re.findall(r"^- .+", body, re.M)
                 self.assertTrue(directives)
                 for line in directives:
                     refs = set(re.findall(r"\]\[([\w-]+)\]", line))
-                    self.assertTrue(refs and refs <= sources, line)
+                    self.assertTrue(refs and refs <= sources.keys(), line)
+        self.assertEqual(files, set(DOMAINS.glob("*/rules/**/*.md")))
 
-    def test_selected_rules_only(self):
+    def test_all_project_files_are_free_of_citations(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "project"
-            ids = ["testing/e2e", "delivery/rollout"]
-            result = assemble(out, *ids, ids[0])
+            result = assemble(out, *CATALOG)
             self.assertEqual(result.returncode, 0, result.stderr)
-            index = (out / "AGENTS.md").read_text(encoding="utf-8")
-            paths = [f".agent-rules/{key}.md" for key in ids]
-            self.assertEqual(re.findall(r"\]\((.*?)\)", index), paths)
+            index = read(out / "AGENTS.md")
+            expected = [f"- [{trigger}](.agent-rules/{key}.md)" for key, trigger in CATALOG.items()]
+            self.assertEqual(re.findall(r"^- .+", index, re.M), expected)
+            self.assertNotRegex(index, r"(?i)source links|bibliography|sources reviewed")
+            for path in out.rglob("*.md"):
+                text = read(path)
+                self.assertNotRegex(text, r"(?i)https?://|www\.|sources reviewed|\]\[|SKILLS?\.md|\d{4}-\d{2}-\d{2}")
+                if path.name != "AGENTS.md":
+                    self.assertNotIn("](", text)
+                    self.assertRegex(text, r"(?m)^- .+")
+            e2e = read(out / ".agent-rules/dev/testing/e2e.md")
+            self.assertIn("Avoid fixed sleeps.", e2e)
+            self.assertNotIn("Playwright", e2e)
+            self.assertNotIn("Vercel", e2e)
+
+    def test_readme_example_is_exact_and_selective(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "project"
+            ids = ["dev/testing/e2e", "design/interface-review", "copywriting/page-copy"]
+            result = assemble(out, *ids, "testing/e2e")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            sample = read(ROOT / "README.md").split("```md\n")[1].split("```")[0]
+            self.assertEqual(read(out / "AGENTS.md"), sample)
             files = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
-            self.assertEqual(files, {"AGENTS.md", *paths})
-            for key, path in zip(ids, paths):
-                self.assertIn(f"[{CATALOG[key]}]({path})", index)
-                self.assertEqual((out / path).read_bytes(), (ROOT / f"rules/{key}.md").read_bytes())
+            self.assertEqual(files, {"AGENTS.md"} | {f".agent-rules/{key}.md" for key in ids})
+
+    def test_legacy_ids_and_duplicate_rules(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "project"
+            result = assemble(out, "testing/e2e", "dev/testing/e2e", "testing/e2e")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(read(out / "AGENTS.md").count(".agent-rules/dev/testing/e2e.md"), 1)
 
     def test_rejects_unknown_rules_and_existing_projects(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "project"
-            self.assertNotEqual(assemble(out, "testing/e2e", "unknown/id").returncode, 0)
-            self.assertFalse(out.exists())
+            for bad in ["unknown/id", "dev/testing/missing", "dev/../docs"]:
+                self.assertNotEqual(assemble(out, "testing/e2e", bad).returncode, 0)
+                self.assertFalse(out.exists())
             out.mkdir()
             existing = out / "AGENTS.md"
             existing.write_text("Keep me", encoding="utf-8")
             self.assertNotEqual(assemble(out, "testing/e2e").returncode, 0)
-            self.assertEqual(existing.read_text(encoding="utf-8"), "Keep me")
+            self.assertEqual(read(existing), "Keep me")
             self.assertEqual(list(out.iterdir()), [existing])

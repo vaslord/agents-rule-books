@@ -1,17 +1,9 @@
 # Assemble a project rule set
 
-When given a project description, read [catalog.json](catalog.json) first.
-Select the smallest set of IDs justified by the project's workflows and risks.
-Open a rule only to resolve uncertainty. If no rules fit, explain why and skip assembly.
+1. Match the brief to [catalog.json](catalog.json). Open only the relevant `domains/<domain>/catalog.json` files. Prefix each selected key with its domain, for example `dev/testing/e2e`.
+2. Select the smallest set supported by the brief. Distinguish domain logic, service boundaries, and deployment responsibilities. Read a rule body only to resolve uncertainty. If nothing fits, skip assembly.
+3. When recommending skills, consult only the relevant `domains/<domain>/SKILLS.md`. Keep recommendations separate from project files. Installation is a separate task.
+4. Run `python3 assemble.py DESTINATION ID [ID ...]` from the library checkout or follow the [manual steps](README.md#manual-assembly). Preserve existing project instructions.
+5. Verify the exact selection. The project index contains only task descriptions and local rule paths. Keep citations, review dates, bibliographies, and skill catalogs in this library.
 
-- Distinguish business rules inside a module from contracts between independently deployed services.
-- Include database, feature flag, and rollout guidance only for projects that need it.
-- Ask about a missing detail only if it materially changes the selection. State assumptions.
-
-Run `python3 assemble.py DESTINATION ID [ID ...]` with the selected IDs.
-For a manual build, follow the [README](README.md#manual-assembly).
-Copy only the selected rules. Preserve their source links and review dates.
-Never copy this library's AGENTS.md into the project.
-
-Verify that the generated index and copied files match the selection exactly.
-Report the output path, selected IDs, and a short reason for each.
+Report the output path, chosen IDs, and a brief reason for each. State any assumptions.

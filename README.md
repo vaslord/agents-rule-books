@@ -1,74 +1,67 @@
 # Agent Rule Books
 
-A library of short, stack-independent instructions for coding agents. Choose rules once for a project, then read only the ones relevant to each task.
+Pick rules for a project from its brief. Each agent then reads just the local files relevant to its current task. The library keeps the citations, review dates, and optional skills.
 
-- **At project setup**, an agent matches a project description to the [catalog](catalog.json). Each entry contains an ID and a task description. The agent chooses the IDs.
-- **During development**, the project's `AGENTS.md` lists just those tasks and links to local Markdown files. A release agent can open rollout guidance without loading test-writing rules.
+## Domains
 
-## Start with a project description
+| Domain | Rules | Optional skills |
+| --- | --- | --- |
+| [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [React, Playwright, PactFlow, LaunchDarkly](domains/dev/SKILLS.md) |
+| [Design](domains/design/catalog.json) | [Interface review](domains/design/rules/interface-review.md) | [UI UX Pro Max, Taste Skill, Web Design Guidelines](domains/design/SKILLS.md) |
+| [Copywriting](domains/copywriting/catalog.json) | [Marketing pages](domains/copywriting/rules/page-copy.md) | [Positioning, writing, editing, and interface copy](domains/copywriting/SKILLS.md) |
+| [Documentation](domains/docs/catalog.json) | [User guides](domains/docs/rules/user-guides.md) | [Metabase writing and review skills](domains/docs/SKILLS.md) |
+| [Research](domains/research/catalog.json) | [Website references](domains/research/rules/design-references.md) | [Find design references and Firecrawl](domains/research/SKILLS.md) |
 
-Give an agent access to this repository and a prompt like this one. Replace the brief and output path with your own.
+A **rule** is a short instruction for a recurring task. A **skill** is an optional workflow or tool integration. Skill lists link to upstream projects or local workflows. Assembly never installs skills.
 
-> Follow the [assembly instructions](AGENTS.md) in `vaslord/agents-rule-books`. Create a minimal rule set in `../storefront` for a web storefront. Our team owns the checkout UI and its E2E tests. We release behind flags, starting with a small group. Another team owns the backend, service contracts, and database. Explain each selection and verify the resulting files.
+## Start with a brief
 
-One suitable selection is shown below. The optional [assembler](assemble.py) uses Python 3.8+ and the standard library. Run it from the library checkout.
+Give the agent access to this repository and a prompt like this one.
+
+> Follow the [assembly instructions](AGENTS.md) in `vaslord/agents-rule-books`. Prepare a minimal set in `../storefront` for our checkout team. We design the form, write landing page copy, and test the purchase journey in a browser. Another team owns the backend and releases. Explain the selection and recommend relevant skills separately.
+
+The agent reads the [domain index](catalog.json), then only the matching domain catalogs. Each rule ID combines the domain with a key from its catalog. For example, `dev` and `testing/e2e` give `dev/testing/e2e`.
+
+One possible selection for the brief above uses the [assembler](assemble.py) from a library checkout with Python 3.8+ and no external dependencies.
 
 ```sh
 python3 assemble.py ../storefront \
-  testing/strategy testing/expectations testing/e2e \
-  delivery/feature-flags delivery/rollout workflow/verification
+  dev/testing/e2e design/interface-review copywriting/page-copy
 ```
 
-The command creates a new directory containing a short `AGENTS.md` and six files under `.agent-rules/`. It rejects unknown IDs and existing destinations. The project needs no Python installation or connection to this repository.
+The assembler validates the selection before creating a new directory. It deduplicates IDs and refuses to overwrite an existing destination. Legacy IDs such as `testing/e2e` still resolve to their development rules.
 
-| Current task | Files to open in this project |
-| --- | --- |
-| Fix a checkout test that waits a fixed number of seconds | `testing/e2e` |
-| Decide whether to keep a unit test | `testing/strategy` |
-| Plan the release stages and rollback thresholds | `delivery/rollout` |
-| Report validation results | `workflow/verification` |
-| Correct a typo in documentation | None |
+## What the project receives
 
-The index guides file selection. [Codex reads project instructions at startup](https://developers.openai.com/codex/guides/agents-md/). Other agents can read the project's `AGENTS.md` explicitly. The links do not enforce access restrictions.
-
-## Rule catalog
-
-| ID | Use for |
-| --- | --- |
-| [testing/strategy](rules/testing/strategy.md) | Choosing between integration and focused unit tests |
-| [testing/expectations](rules/testing/expectations.md) | Deriving assertions from requirements |
-| [testing/e2e](rules/testing/e2e.md) | Critical UI or API journeys, isolation, and reliable waits |
-| [testing/domain-contracts](rules/testing/domain-contracts.md) | Business rules at a module's public boundary |
-| [testing/transactions](rules/testing/transactions.md) | Behavior that depends on real database transactions |
-| [testing/service-contracts](rules/testing/service-contracts.md) | Consumer expectations, provider verification, and deployment compatibility |
-| [delivery/feature-flags](rules/delivery/feature-flags.md) | Testing both flag states and switching a feature off |
-| [delivery/migrations](rules/delivery/migrations.md) | Schema changes compatible with older application versions |
-| [delivery/rollout](rules/delivery/rollout.md) | Staged exposure, metrics, and rollback decisions |
-| [workflow/verification](rules/workflow/verification.md) | Running checks and reporting gaps |
-
-For example, a pricing library can use `testing/domain-contracts` for discount calculations. Add `testing/service-contracts` when independently deployed consumers rely on a service interface. Each file stands on its own.
-
-## Manual assembly
-
-1. Select the applicable keys in [catalog.json](catalog.json). Copy each `rules/<id>.md` to `.agent-rules/<id>.md` in the project, preserving subdirectories.
-2. Create a project `AGENTS.md` or merge the section below into existing instructions. Include one link per selected ID using the catalog description. Keep the library's own [AGENTS.md](AGENTS.md) here.
-3. Check that every link resolves, every selected ID appears once, and no unrelated files were copied.
+The example produces three files under `.agent-rules/` and this `AGENTS.md`.
 
 ```md
 # Project rules
 
 Before starting, read only the files that match your current task.
 Recheck this list when the task changes. If nothing matches, load nothing.
-Follow source links only when reviewing the rules themselves.
 
-- [Changing or testing a critical user journey through a UI or public API](.agent-rules/testing/e2e.md)
+- [Changing or testing a critical user journey through a UI or public API](.agent-rules/dev/testing/e2e.md)
+- [Designing or reviewing controls, forms, keyboard navigation, and motion](.agent-rules/design/interface-review.md)
+- [Writing or revising marketing pages, claims, and calls to action](.agent-rules/copywriting/page-copy.md)
 ```
 
-## Sources and maintenance
+The project index contains only routing instructions and local links. The rule files contain the instructions and examples. Both exclude source links, citations, review dates, and skill lists. The project works offline.
 
-The starting point is [Vercel's test-writing guidance](https://github.com/vercel/next.js/blob/canary/AGENTS.md#writing-tests), alongside [Evgeny Matsyuk's article](https://habr.com/ru/articles/1124186/) on E2E tests, domain contracts, and safe releases. The rules adapt these and other sources to work across stacks.
+[Codex loads project instructions at startup](https://developers.openai.com/codex/guides/agents-md/). Other agents can read the project's `AGENTS.md` explicitly. This guides the agent’s reading order. File permissions remain unchanged.
 
-- Keep one task per file. Use a stable `area/name` ID, add its trigger to `catalog.json`, and link it in the table above.
-- Link every directive to the supporting section of a primary source. Use `Sources reviewed YYYY-MM-DD.` to record the last time you compared the guidance with its sources.
-- Run `python3 -B -m unittest discover -s tests` to check the catalog, source references, and assembly behavior offline. Review external links and their content separately.
-- Project copies are snapshots. To refresh one, assemble its IDs in a new directory and review the diff before merging local changes.
+## Manual assembly
+
+1. Choose domains and rule IDs. Open only the selected files in `domains/<domain>/rules/`.
+2. Save the title, directives, and examples to `.agent-rules/<domain>/<key>.md`. Remove trailing citation labels and everything from `Sources reviewed` onward.
+3. Build the short index above using the selected task descriptions and relative paths. For existing projects, merge the relevant entries into the existing instructions.
+4. Check that the selected IDs and local files match exactly. Keep the library's own `AGENTS.md`, catalogs, and skills out of the project.
+
+## Maintaining the library
+
+- Register each domain in [catalog.json](catalog.json). Give it a local `catalog.json`, a `rules/` directory, and a `SKILLS.md` list with verified links and use cases.
+- Keep one task per rule. Use a stable key, a plain task description, and a source for every directive. Follow the [E2E example](domains/dev/rules/testing/e2e.md) for citation syntax. Update the review date after checking the sources.
+- Run `python3 -B -m unittest discover -s tests` to check catalog coverage, references, and project output offline. Recheck external links separately.
+- To refresh a project, build its IDs into a new directory and review the diff before merging changes.
+
+The original development rules draw on [Vercel's testing guidance](https://github.com/vercel/next.js/blob/canary/AGENTS.md#writing-tests) and [Evgeny Matsyuk's article](https://habr.com/ru/articles/1124186/) on testing and safe releases.
