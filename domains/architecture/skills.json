@@ -1,1 +1,30 @@
-{}
+{
+  "domain-modeling": {
+    "when": "Resolve competing business terms, context-specific meanings or ambiguous state transitions that affect behavior or contracts. Skip routine glossary maintenance and standalone ADRs.",
+    "path": "domains/architecture/skills/domain-modeling",
+    "required": [
+      "references/glossary.md",
+      "references/decisions.md",
+      "LICENSE"
+    ],
+    "author": "vaslord",
+    "origin": "local-adaptation",
+    "upstream": {
+      "author": "Matt Pocock",
+      "repo": "mattpocock/skills",
+      "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+      "path": "skills/engineering/domain-modeling",
+      "license": "MIT"
+    },
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  }
+}

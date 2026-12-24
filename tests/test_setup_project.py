@@ -330,3 +330,42 @@ class SetupTest(unittest.TestCase):
                           [folder], {"AGENTS.md": (before[self.index], b"New"),
                                      "agents-lock.json": (before[lock], b"New lock")})
         self.assertEqual(before, {p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()})
+
+    def test_domain_modeling_is_explicit_local_and_reproducible(self):
+        key = "architecture/domain-modeling"
+        args = ["--profile", "microservices", "--rule", "architecture/glossary",
+                "--offline", self.mirror]
+        self.setup(*args, "--apply")
+        self.assertFalse(self.skills.exists())
+        original = self.index.read_bytes()
+        self.assertNotIn(b"https://", original)
+        result = self.setup(*args, "--skill", key, "--apply")
+        self.assertEqual(result["install"], ["domain-modeling"])
+        self.assertEqual(self.index.read_bytes(), original)
+        self.assertNotIn(b"domain-modeling", original)
+        self.assertFalse((self.project / "GLOSSARY.md").exists())
+        self.assertFalse((self.project / "docs/adr").exists())
+        self.assertEqual([p.name for p in self.skills.iterdir()], ["domain-modeling"])
+        folder = self.skills / "domain-modeling"
+        for name in ("SKILL.md", "LICENSE", "references/glossary.md", "references/decisions.md"):
+            self.assertEqual((folder / name).read_bytes(),
+                             (ROOT / "domains/architecture/skills/domain-modeling" / name).read_bytes())
+        lock = self.project / "agents-lock.json"
+        record = json.loads(lock.read_bytes())["skills"][key]
+        self.assertEqual(record["source"], "local")
+        self.assertRegex(record["revision"], "^[a-f0-9]{64}$")
+        clone = self.work / "copy"
+        self.command("restore", clone, "--from-lock", lock, "--offline", self.mirror, "--apply")
+        self.assertEqual(self.command("check", clone), {"drift": [], "outdated": []})
+        self.assertEqual(self.setup(*args, "--skill", key, "--apply")["reuse"], ["domain-modeling"])
+        write(folder / "references/decisions.md", "Custom decision guide")
+        self.assertEqual(self.check_result(1)["drift"], [key])
+
+    def test_domain_modeling_does_not_replace_an_incompatible_local_copy(self):
+        folder = self.skills / "domain-modeling"
+        write(folder / "SKILL.md", skill("domain-modeling"))
+        write(folder / "ADR-FORMAT.md", "Existing conventions")
+        self.setup("--skill", "architecture/domain-modeling", "--apply", ok=False)
+        self.assertEqual((folder / "ADR-FORMAT.md").read_text(), "Existing conventions")
+        self.assertFalse((folder / "references").exists())
+        self.assertFalse((self.project / "agents-lock.json").exists())

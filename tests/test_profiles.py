@@ -41,8 +41,24 @@ class ProfileTests(unittest.TestCase):
                     approved.add(key)
         self.assertIn("dev/playwright-cli", approved)
         self.assertFalse({"dev/pactflow", "dev/launchdarkly-guarded-rollout"} & approved)
-        self.assertTrue({"architecture/domain-modeling", "product/prototype",
-                         "dev/diagnosing-bugs"} <= candidates)
+        self.assertIn("architecture/domain-modeling", approved)
+        self.assertTrue({"product/prototype", "dev/diagnosing-bugs"} <= candidates)
+
+    def test_domain_modeling_is_a_local_adaptation_with_optional_discovery(self):
+        key = "architecture/domain-modeling"
+        entry = selection(ROOT, [key])["domain-modeling"]
+        self.assertNotIn("repo", entry)
+        self.assertNotIn("ref", entry)
+        self.assertEqual(entry["path"], "domains/architecture/skills/domain-modeling")
+        self.assertEqual(entry["upstream"]["repo"], "mattpocock/skills")
+        self.assertRegex(entry["upstream"]["ref"], "^[a-f0-9]{40}$")
+        self.assertEqual(entry["upstream"]["license"], "MIT")
+        self.assertFalse(any(entry["dependencies"].values()))
+        for profile in ("saas", "backend-api", "microservices"):
+            self.assertIn(key, profiles(ROOT, profile)["suggested_skills"])
+        suite = cases().values()
+        self.assertTrue(any(key in case["expected_skills"] for case in suite))
+        self.assertTrue(any(key in case["forbidden_skills"] for case in suite))
 
     def test_scorer_accepts_valid_plans_and_rejects_bad_selections(self):
         suite = cases()

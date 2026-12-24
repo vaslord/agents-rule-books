@@ -8,11 +8,14 @@
     "dev/delivery/feature-flags",
     "dev/delivery/rollout",
     "design/interface-review",
-    "architecture/boundaries"
+    "architecture/boundaries",
+    "architecture/glossary",
+    "architecture/decisions"
   ],
   "suggested_skills": [
     "dev/playwright-cli",
     "dev/vercel-react-best-practices",
-    "design/web-design-guidelines"
+    "design/web-design-guidelines",
+    "architecture/domain-modeling"
   ]
 }

@@ -53,6 +53,17 @@ python3 "$setup" setup ../orders --profile microservices \
 
 This preview covers service compatibility and safe rollout. A profile never installs suggested skills. Include the full desired rule list when replacing an existing selection. A skills-only run keeps the current rules.
 
+### When to select domain modeling
+
+The SaaS, backend API and microservices profiles suggest [domain modeling](domains/architecture/skills/domain-modeling/SKILL.md) when a term changes a contract or business outcome. For example, ordering and billing may disagree on whether a cancellation guarantees a refund.
+
+```sh
+python3 "$setup" setup ../orders --profile microservices \
+  --rule architecture/glossary --skill architecture/domain-modeling
+```
+
+Routine glossary or ADR edits only need the matching rule. The approved workflow is maintained in this library. Its [manifest](domains/architecture/skills.json) records the upstream revision for review. The installer uses the local files and locks their content.
+
 ## Check, update and reproduce a setup
 
 Commit the generated `agents-lock.json` with the project. It records the profile, selected rule hashes, managed index hash, skill sources, revisions and content checksums. A Git checkout also records the library revision. The lock is used during setup and maintenance. Agents doing project work can skip it.
@@ -72,7 +83,7 @@ python3 "$setup" restore ../storefront-copy --from-lock ../storefront/agents-loc
 
 | Domain | Rules | Optional skills |
 | --- | --- | --- |
-| [Architecture](domains/architecture/catalog.json) | [Boundaries, domain vocabulary, decisions](domains/architecture/rules) | [Domain modeling candidate](domains/architecture/SKILLS.md) |
+| [Architecture](domains/architecture/catalog.json) | [Boundaries, domain vocabulary, decisions](domains/architecture/rules) | [Domain modeling](domains/architecture/SKILLS.md) |
 | [Product](domains/product/catalog.json) | [User needs, acceptance criteria, prototyping](domains/product/rules) | [Prototype candidate](domains/product/SKILLS.md) |
 | [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [React and Playwright CLI](domains/dev/SKILLS.md) |
 | [Design](domains/design/catalog.json) | [Interface review](domains/design/rules/interface-review.md) | [UI UX Pro Max, Taste Skill, Web Design Guidelines](domains/design/SKILLS.md) |
@@ -84,7 +95,7 @@ A **rule** is a short instruction for a recurring task. A **skill** is an option
 
 ### Review and approval
 
-`python3 "$setup" catalog dev architecture product --review` shows review metadata, including three [Matt Pocock](https://github.com/mattpocock/skills) candidates. [Domain modeling](domains/architecture/candidates.json), [diagnosing bugs](domains/dev/candidates.json) and [prototype](domains/product/candidates.json) are review-only. They live outside installation manifests so older installers also skip them.
+`python3 "$setup" catalog dev architecture product --review` shows review metadata, including two [Matt Pocock](https://github.com/mattpocock/skills) candidates. [Diagnosing bugs](domains/dev/candidates.json) and [prototype](domains/product/candidates.json) are review-only. They live outside installation manifests so older installers also skip them.
 
 - `candidate` records a proposed workflow. Keep it in the domain's `candidates.json`. Check the author, pinned files, behavior, tools and service costs before seeking approval.
 - `approved` allows selection for a matching task. After explicit approval, move the entry into `skills.json`, update its status and review date, and refresh `SKILLS.md`.
@@ -93,7 +104,7 @@ A **rule** is a short instruction for a recurring task. A **skill** is an option
 
 ### Skill sources and prerequisites
 
-The 14 entries below were checked against their pinned instructions on 2026-12-24. None requires an external MCP server. Some still use online services. A citation in a rule does not add a skill to the installation catalog.
+The 15 approved workflows below were reviewed on 2026-12-24. None requires an external MCP server. Some still use online services. A citation in a rule does not add a skill to the installation catalog.
 
 | Origin | Installable skills | Runtime requirements |
 | --- | --- | --- |
@@ -104,6 +115,7 @@ The 14 entries below were checked against their pinned instructions on 2026-12-2
 | [Marketing Skills](domains/copywriting/SKILLS.md) | `product-marketing`, `copywriting`, `copy-editing` | Product and audience context. |
 | [Metabase](domains/docs/SKILLS.md) | `metabase-docs` | Current replacement for the two historical skills. Shared style files are included. |
 | [Firecrawl](domains/research/SKILLS.md) | `firecrawl-search`, `firecrawl-scrape` | Firecrawl CLI and service access. Requests can consume credits. |
+| [Local adaptation of Matt Pocock's workflow](domains/architecture/SKILLS.md) | `domain-modeling` | Local project files only. Preserves prior decisions and existing documentation conventions. |
 | [Local workflow](domains/research/skills/find-design-references/SKILL.md) | `find-design-references` | Browser and search are sufficient. Firecrawl and Mobbin are optional. |
 
 ## Export rules only
@@ -151,7 +163,7 @@ The project index contains only routing instructions and local links. The rule f
 
 ## Evaluate project selection
 
-Use [nine project briefs](evals/project-selection) to test the agent's choices independently of the installer tests.
+Use [ten project briefs](evals/project-selection) to test the agent's choices independently of the installer tests.
 
 1. Run `python3 evals/score.py --briefs`. Give the agent only the brief text, the library and an empty target per case.
 2. Ask for a preview and save its raw JSON under the case ID, for example `../reports/p1.json`. Keep reports outside the library.

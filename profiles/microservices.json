@@ -9,5 +9,7 @@
     "dev/delivery/rollout",
     "dev/delivery/migrations"
   ],
-  "suggested_skills": []
+  "suggested_skills": [
+    "architecture/domain-modeling"
+  ]
 }

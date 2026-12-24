@@ -1,0 +1,22 @@
+{
+  "profile": "microservices",
+  "brief": "Independently deployed ordering and billing services disagree on whether cancelled means refunded. Work out the domain model, resolve the conflicting vocabulary in the glossary, and verify the consumer's event contract, including partial cancellations. No UI, rollout or storage changes.",
+  "expected_rules": [
+    "architecture/boundaries",
+    "architecture/glossary",
+    "dev/testing/service-contracts"
+  ],
+  "forbidden_rules": [
+    "dev/delivery/rollout",
+    "dev/testing/transactions",
+    "design/interface-review"
+  ],
+  "expected_skills": [
+    "architecture/domain-modeling"
+  ],
+  "forbidden_skills": [
+    "product/prototype",
+    "dev/diagnosing-bugs"
+  ],
+  "max_skills": 1
+}

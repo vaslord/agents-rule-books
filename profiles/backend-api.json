@@ -8,7 +8,11 @@
     "dev/testing/service-contracts",
     "dev/delivery/migrations",
     "architecture/boundaries",
-    "product/acceptance"
+    "product/acceptance",
+    "architecture/glossary",
+    "architecture/decisions"
   ],
-  "suggested_skills": []
+  "suggested_skills": [
+    "architecture/domain-modeling"
+  ]
 }
