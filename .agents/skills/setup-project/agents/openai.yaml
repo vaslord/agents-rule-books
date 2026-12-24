@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setup Project"
+  short_description: "Select project rules and install local Codex skills"
+  default_prompt: "Use $setup-project to select rules and install only the project-local Codex skills that fit this brief."

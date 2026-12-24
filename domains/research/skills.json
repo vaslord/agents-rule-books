@@ -1,0 +1,25 @@
+{
+  "firecrawl-search": {
+    "when": "Web discovery with Firecrawl when the CLI and service access are available or requested.",
+    "repo": "firecrawl/skills",
+    "ref": "611c708633301d6b9db2999787b1feacff109076",
+    "path": "skills/core/firecrawl-search",
+    "requires": "Firecrawl CLI and credentials",
+    "command": "firecrawl"
+  },
+  "firecrawl-scrape": {
+    "when": "Reading specific pages with Firecrawl when the CLI and service access are available or requested.",
+    "repo": "firecrawl/skills",
+    "ref": "611c708633301d6b9db2999787b1feacff109076",
+    "path": "skills/core/firecrawl-scrape",
+    "required": [
+      "references"
+    ],
+    "requires": "Firecrawl CLI and credentials",
+    "command": "firecrawl"
+  },
+  "find-design-references": {
+    "when": "Finding verified design examples for a brief. Browser search works without Firecrawl.",
+    "path": "domains/research/skills/find-design-references"
+  }
+}

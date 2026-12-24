@@ -1,63 +1,17 @@
-"""Build a project index and clean, task-specific rules from selected domains."""
+"""Build a rules-only project with the same renderer as the setup-project skill."""
 
 import argparse
-import json
-import re
+import sys
 from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parent
-HEADER = """# Project rules
-
-Before starting, read only the files that match your current task.
-Recheck this list when the task changes. If nothing matches, load nothing.
-
-"""
-CITATIONS = re.compile(r"(?: (?:· )?\[[^\]\n]+\]\[[\w-]+\])+$", re.MULTILINE)
-UNSAFE_TEXT = re.compile(r"https?://|www\.|\]\[|\]\(|^\[.+?\]:|sources reviewed", re.I | re.M)
-
-
-def catalog(directory):
-    return json.loads((directory / "catalog.json").read_text(encoding="utf-8"))
-
-
-def project_rule(path):
-    body, marker, _ = path.read_text(encoding="utf-8").partition("\nSources reviewed ")
-    if not marker:
-        raise ValueError(f"missing review footer in {path}")
-    clean = CITATIONS.sub("", body).rstrip()
-    if not clean or UNSAFE_TEXT.search(clean):
-        raise ValueError(f"unexpected link or citation in {path}")
-    return clean + "\n"
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(LIBRARY / ".agents/skills/setup-project/scripts"))
+from rules import prepare as render_rules
 
 
 def prepare(ids):
-    domains = catalog(LIBRARY)
-    loaded = {}
-    files = {}
-    links = []
-    for key in ids:
-        # Keep commands from the original development-only catalog working.
-        if key.partition("/")[0] in {"testing", "delivery", "workflow"}:
-            key = "dev/" + key
-        domain, _, rule = key.partition("/")
-        if domain not in domains or not re.fullmatch(r"[a-z0-9-]+(?:/[a-z0-9-]+)+", key):
-            raise ValueError(f"unknown rule ID {key!r}")
-        folder = LIBRARY / "domains" / domain
-        if domain not in loaded:
-            loaded[domain] = catalog(folder)
-        if rule not in loaded[domain]:
-            raise ValueError(f"unknown rule ID {key!r}")
-
-        relative = f".agent-rules/{key}.md"
-        if relative in files:
-            continue
-        trigger = loaded[domain][rule]
-        if not trigger.strip() or UNSAFE_TEXT.search(trigger) or re.search(r"[\[\]\r\n]", trigger):
-            raise ValueError(f"expected a plain task description for {key}")
-        files[relative] = project_rule(folder / "rules" / f"{rule}.md")
-        links.append(f"- [{trigger}]({relative})")
-    files["AGENTS.md"] = HEADER + "\n".join(links) + "\n"
-    return files
+    return render_rules(ids, LIBRARY)
 
 
 def main():

@@ -1,0 +1,35 @@
+{
+  "product-marketing": {
+    "when": "Creating reusable product positioning and audience context for ongoing marketing work.",
+    "repo": "coreyhaines31/marketingskills",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "path": "skills/product-marketing",
+    "required": [
+      "references"
+    ]
+  },
+  "copywriting": {
+    "when": "Writing marketing page copy, headlines or calls to action.",
+    "repo": "coreyhaines31/marketingskills",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "path": "skills/copywriting",
+    "required": [
+      "references"
+    ]
+  },
+  "copy-editing": {
+    "when": "Reviewing or editing an existing marketing draft.",
+    "repo": "coreyhaines31/marketingskills",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "path": "skills/copy-editing",
+    "required": [
+      "references"
+    ]
+  },
+  "taste-copywriting": {
+    "when": "Polishing product microcopy, labels and UI states.",
+    "repo": "Leonxlnx/taste-skill",
+    "ref": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "path": "skills/taste-copywriting"
+  }
+}

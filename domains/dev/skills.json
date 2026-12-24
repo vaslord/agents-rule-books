@@ -1,0 +1,51 @@
+{
+  "vercel-react-best-practices": {
+    "when": "React or Next.js development with concrete performance concerns such as re-renders, waterfalls or bundle size.",
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-best-practices",
+    "required": [
+      "rules",
+      "REFERENCE.md"
+    ]
+  },
+  "vercel-react-view-transitions": {
+    "when": "Implementing React view transitions on a compatible stack. Skip for generic animations.",
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-view-transitions",
+    "required": [
+      "references",
+      "REFERENCE.md"
+    ]
+  },
+  "playwright-cli": {
+    "when": "Running browser journeys, inspecting the UI or authoring browser E2E tests with the Playwright CLI.",
+    "repo": "microsoft/playwright-cli",
+    "ref": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+    "path": "skills/playwright-cli",
+    "required": [
+      "references/test-generation.md"
+    ],
+    "requires": "Playwright CLI and a compatible browser",
+    "command": "playwright-cli"
+  },
+  "pactflow": {
+    "when": "Pact consumer/provider verification or PactFlow release gates. Requires the matching integration.",
+    "repo": "pactflow/pactflow-agent-skills",
+    "ref": "e16f3a2e41ee2cbabdd9da72a59dff034b35dfe5",
+    "path": "plugins/swagger-contract-testing/skills/pactflow",
+    "required": [
+      "references/pact-consumer.md",
+      "references/pact-provider.md"
+    ],
+    "requires": "SmartBear MCP for live PactFlow operations"
+  },
+  "launchdarkly-guarded-rollout": {
+    "when": "Planning guarded releases in LaunchDarkly with its MCP server.",
+    "repo": "launchdarkly/ai-tooling",
+    "ref": "e369180d1330b967043b2e742c57647cd2fd8a46",
+    "path": "skills/feature-flags/launchdarkly-guarded-rollout",
+    "requires": "LaunchDarkly MCP and project access"
+  }
+}

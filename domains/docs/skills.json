@@ -1,0 +1,17 @@
+{
+  "metabase-docs": {
+    "when": "Writing or reviewing Metabase documentation or explicitly adopting its documentation workflow.",
+    "repo": "metabase/metabase",
+    "ref": "ac763c95978c9f8df26c89aeb3ac497fb2b394a9",
+    "path": ".claude/skills/metabase-docs",
+    "shared": [
+      ".claude/skills/_shared/metabase-style-guide.md",
+      ".claude/skills/_shared/metabase-style-mechanics.md"
+    ],
+    "required": [
+      "research.md",
+      "review.md",
+      "pages.md"
+    ]
+  }
+}

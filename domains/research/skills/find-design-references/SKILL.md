@@ -11,7 +11,7 @@ Extract the industry, audience, region, site goal, and desired style. Identify t
 
 ## Find candidates
 
-1. Use Firecrawl Search for discovery and Firecrawl Scrape to inspect pages and capture previews. Check the available tool options first. If unavailable, use web search and a browser and mention the substitution.
+1. Respect the requested tools. For a browser-only brief, use web search and a browser. Otherwise use Firecrawl Search and Firecrawl Scrape when available. Check tool options before capturing previews. If a requested tool is unavailable, state the limitation and use a permitted alternative.
 2. Search [Land-book](https://land-book.com/), [Siteinspire](https://www.siteinspire.com/), and [One Page Love](https://onepagelove.com/inspiration). Try short queries in English and the target market's language. Broaden sparse results by category. For SaaS, also consider [Saaspo](https://saaspo.com/). For product interfaces, use [Mobbin](https://mobbin.com/mcp) when available.
 3. Always search independently for real businesses in the target industry. Check their services, projects, credentials, contact paths, and conversion flows. Verify industry fit from the site's content.
 4. Follow gallery entries to the original site or template demo. Confirm availability, relevance, and whether the preview still matches. Label each as a live company, template demo, or archive. Exclude broken and irrelevant links. Include an archive only when its historical design has a clear use.

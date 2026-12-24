@@ -1,0 +1,35 @@
+{
+  "ui-ux-pro-max": {
+    "when": "Selecting a design system, typography, colors or UI patterns. Needs Python for its local search.",
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "ref": "96cb393334889490f551333ebbc0257852df712e",
+    "path": ".claude/skills/ui-ux-pro-max",
+    "required": [
+      "data/styles.csv",
+      "scripts/search.py"
+    ],
+    "requires": "Python for local search"
+  },
+  "design-taste-frontend": {
+    "when": "Art direction, visual redesign or distinctive frontend work. Use the compact package. Node is needed for its tools.",
+    "repo": "Leonxlnx/taste-skill",
+    "release": "v2.6.0/design-taste-frontend-2.6.0.zip",
+    "sha256": "9b7262eb51a2d6c08e924ccf037743f3dc72870dd9405ddf4d73c56a29e67c02",
+    "required": [
+      "references/writing.md",
+      "scripts/style.mjs",
+      "scripts/look.mjs"
+    ],
+    "requires": "Node.js for optional design utilities",
+    "command": "node"
+  },
+  "web-design-guidelines": {
+    "when": "Reviewing implemented UI for accessibility, forms, keyboard focus and layout.",
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/web-design-guidelines",
+    "required": [
+      "references/command.md"
+    ]
+  }
+}
