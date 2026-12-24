@@ -1,0 +1,19 @@
+{
+  "profile": "saas",
+  "brief": "A hosted SaaS product. Write acceptance criteria for signup and test that critical journey with our configured Playwright CLI. Our team owns neither APIs nor releases.",
+  "expected_rules": [
+    "product/acceptance",
+    "dev/testing/e2e"
+  ],
+  "forbidden_rules": [
+    "dev/testing/service-contracts",
+    "dev/delivery/rollout"
+  ],
+  "expected_skills": [
+    "dev/playwright-cli"
+  ],
+  "forbidden_skills": [
+    "dev/vercel-react-best-practices"
+  ],
+  "max_skills": 1
+}

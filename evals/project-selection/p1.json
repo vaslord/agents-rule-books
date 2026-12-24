@@ -1,0 +1,19 @@
+{
+  "profile": "landing",
+  "brief": "A static campaign landing page. Use the copywriting skill to write headlines and the call to action. No UI review or browser testing.",
+  "expected_rules": [
+    "copywriting/page-copy"
+  ],
+  "forbidden_rules": [
+    "design/interface-review",
+    "dev/testing/e2e"
+  ],
+  "expected_skills": [
+    "copywriting/copywriting"
+  ],
+  "forbidden_skills": [
+    "copywriting/copy-editing",
+    "dev/playwright-cli"
+  ],
+  "max_skills": 1
+}

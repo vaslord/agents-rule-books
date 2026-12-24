@@ -1,0 +1,18 @@
+{
+  "profile": "cli",
+  "brief": "A command-line utility. Choose a test strategy and write a step-by-step user guide. We have no web UI, deployment pipeline or documentation toolkit.",
+  "expected_rules": [
+    "dev/testing/strategy",
+    "docs/user-guides"
+  ],
+  "forbidden_rules": [
+    "dev/delivery/rollout",
+    "design/interface-review"
+  ],
+  "expected_skills": [],
+  "forbidden_skills": [
+    "docs/metabase-docs",
+    "dev/playwright-cli"
+  ],
+  "max_skills": 0
+}

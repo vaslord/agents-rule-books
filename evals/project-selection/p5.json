@@ -1,0 +1,18 @@
+{
+  "profile": "mobile",
+  "brief": "A native mobile app. Define acceptance criteria for a new flow and try a disposable prototype before building it. No browser or interface audit.",
+  "expected_rules": [
+    "product/acceptance",
+    "product/prototypes"
+  ],
+  "forbidden_rules": [
+    "design/interface-review",
+    "dev/delivery/feature-flags"
+  ],
+  "expected_skills": [],
+  "forbidden_skills": [
+    "product/prototype",
+    "dev/playwright-cli"
+  ],
+  "max_skills": 0
+}

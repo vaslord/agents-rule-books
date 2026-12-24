@@ -118,6 +118,10 @@ class SetupTest(unittest.TestCase):
     def fixture_catalog(self, spec):
         self.library = self.work / "library"
         write(self.library / "catalog.json", '{"demo": "test"}')
+        spec = {"author": "Test", "origin": "fixture", "when": "testing", "status": "approved",
+                "reviewed_at": "2026-12-24", "verified_in_project": False,
+                "dependencies": {"mcp": [], "cli": [], "credentials": False,
+                                 "paid_service": False, "network": False}, **spec}
         write(self.library / "domains/demo/skills.json", json.dumps({"demo": spec}))
 
     @unittest.skipUnless(shutil.which("git"), "requires git")
@@ -155,3 +159,174 @@ class SetupTest(unittest.TestCase):
         self.fixture_catalog(spec)
         self.setup(*args)
         self.assertEqual((self.skills / "demo/SKILL.md").read_text(), skill("demo"))
+
+    def test_profile_defaults_exclusions_and_review_gate(self):
+        for name in self.command("profiles"):
+            preset = self.command("profiles", name)
+            extra = [] if preset["rules"] else ["--rule", preset["optional_rules"][0]]
+            plan = self.setup("--profile", name, *extra)
+            self.assertEqual(plan["selected_rules"], preset["rules"] or [extra[1]])
+            self.assertEqual(plan["install"], [])
+        plan = self.setup("--profile", "microservices", "--exclude-rule", "architecture/boundaries",
+                          "--rule", "dev/delivery/rollout")
+        self.assertEqual(plan["selected_rules"], ["dev/testing/service-contracts", "dev/delivery/rollout"])
+        self.setup("--profile", "unknown", "--apply", ok=False)
+        self.setup("--profile", "saas", "--exclude-rule", "dev/testing/e2e", "--apply", ok=False)
+        domains = list(self.command("catalog"))
+        review = self.command("catalog", *domains, "--review")
+        visible = self.command("catalog", *domains)
+        for domain, body in review.items():
+            for name, spec in body["skills"].items():
+                if spec["status"] == "approved":
+                    self.assertIn(name, visible[domain]["skills"])
+                    continue
+                self.assertNotIn(name, visible[domain]["skills"])
+                self.assertIn("not approved", self.setup("--skill", f"{domain}/{name}", "--apply", ok=False))
+        self.assertFalse(self.project.exists())
+
+    def test_missing_and_unapproved_status_rejected_even_with_direct_id(self):
+        spec = {"path": "demo"}
+        self.fixture_catalog(spec)
+        write(self.library / "demo/SKILL.md", skill("demo"))
+        manifest = self.library / "domains/demo/skills.json"
+        original = json.loads(manifest.read_text())
+        for status in ("blocked", "deprecated", "candidate", "unknown", None):
+            original["demo"]["status"] = status
+            if status is None:
+                del original["demo"]["status"]
+            write(manifest, json.dumps(original))
+            self.assertIn("not approved", self.setup("--skill", "demo/demo", "--apply", ok=False))
+            self.assertFalse(self.project.exists())
+
+    def check_result(self, expected_status=0):
+        proc = subprocess.run([sys.executable, SCRIPT, "--library", self.library, "check", self.project],
+                              text=True, env=self.env, capture_output=True)
+        self.assertEqual(proc.returncode, expected_status, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_lock_is_portable_and_tracks_only_managed_content(self):
+        write(self.index, "# User instructions\n")
+        key = "research/find-design-references"
+        self.setup("--profile", "research", "--rule", "research/design-references",
+                   "--skill", key, "--apply")
+        lock = self.project / "agents-lock.json"
+        spec = json.loads(lock.read_bytes())
+        self.assertNotIn(str(self.work), lock.read_text())
+        self.assertEqual(spec["profile"], "research")
+        self.assertEqual(list(spec["skills"]), [key])
+        self.assertEqual(list(spec["rules"]), ["research/design-references"])
+        clean = {"drift": [], "outdated": []}
+        write(self.index, self.index.read_text() + "Additional local instructions.\n")
+        self.assertEqual(self.check_result(), clean)
+        clone = self.work / "clone"
+        preview = self.command("restore", clone, "--from-lock", lock)
+        self.assertEqual(preview["selected_skills"], [key])
+        self.assertFalse(clone.exists())
+        self.command("restore", clone, "--from-lock", lock, "--apply")
+        self.assertEqual((clone / "agents-lock.json").read_bytes(), lock.read_bytes())
+        self.assertNotIn("User instructions", (clone / "AGENTS.md").read_text())
+        self.assertEqual(self.command("check", clone), clean)
+        self.setup("--rule", "product/acceptance", "--apply")
+        self.assertEqual(list(json.loads(lock.read_text())["skills"]), [key])
+        write(self.index, self.index.read_text().replace("Before starting", "Before reading"))
+        (self.project / ".agent-rules/product/acceptance.md").unlink()
+        write(self.skills / "find-design-references/extra.txt", "My notes")
+        self.assertCountEqual(self.check_result(1)["drift"], ["AGENTS.md", "product/acceptance", key])
+        self.setup("--rule", "product/acceptance", "--apply", ok=False)
+        self.assertIn("Before reading", self.index.read_text())
+
+    def test_selective_update_and_rollback(self):
+        baseline = ROOT
+        self.library = self.work / "library"
+        shutil.copytree(ROOT / "domains", self.library / "domains")
+        shutil.copy(ROOT / "catalog.json", self.library)
+        key = "research/find-design-references"
+        local = self.skills / "find-design-references/SKILL.md"
+        source = self.library / "domains/research/skills/find-design-references/SKILL.md"
+        self.setup("--rule", "product/acceptance", "--skill", key, "--apply")
+        old = local.read_bytes()
+        lock = self.project / "agents-lock.json"
+        previous = self.work / "original.json"
+        shutil.copy(lock, previous)
+        self.command("update", self.project, "--skill", "dev/playwright-cli", "--apply", ok=False)
+        write(source, source.read_text() + "\n# New version\n")
+        self.assertEqual(self.check_result(1), {"drift": [], "outdated": [key]})
+        self.command("restore", self.work / "invalid", "--from-lock", previous, "--apply", ok=False)
+        self.assertFalse((self.work / "invalid").exists())
+        preview = self.command("update", self.project, "--skill", key)
+        self.assertIn(".agents/skills/find-design-references", preview["replace"])
+        self.assertEqual(local.read_bytes(), old)
+        write(local, "User content")
+        self.command("update", self.project, "--skill", key, "--apply", ok=False)
+        self.assertEqual(local.read_text(), "User content")
+        local.write_bytes(old)
+        self.command("update", self.project, "--skill", key, "--apply")
+        self.assertEqual(local.read_bytes(), source.read_bytes())
+        self.assertEqual(self.check_result(), {"drift": [], "outdated": []})
+        self.assertNotEqual(lock.read_bytes(), previous.read_bytes())
+        self.library = baseline
+        self.command("restore", self.project, "--from-lock", previous, "--apply")
+        self.assertEqual(lock.read_bytes(), previous.read_bytes())
+        self.assertEqual(local.read_bytes(), old)
+
+    def test_existing_skill_is_never_replaced_or_silently_downloaded(self):
+        local = self.skills / "find-design-references/SKILL.md"
+        write(local, skill("find-design-references"))
+        key = "research/find-design-references"
+        self.assertEqual(self.setup("--skill", key, "--apply")["unmanaged"], [key])
+        self.assertEqual(self.check_result(), {"drift": [], "outdated": []})
+        self.command("update", self.project, "--skill", key, "--apply", ok=False)
+        lock = self.project / "agents-lock.json"
+        self.command("restore", self.work / "copy", "--from-lock", lock, "--apply", ok=False)
+        self.assertFalse((self.work / "copy").exists())
+        self.assertEqual(local.read_text(), skill("find-design-references"))
+
+    def test_restore_cannot_install_candidate_or_accept_tampered_content(self):
+        self.setup("--skill", "research/find-design-references", "--apply")
+        original = json.loads((self.project / "agents-lock.json").read_text())
+        lock = self.work / "modified.json"
+        target = self.work / "copy"
+        record = original["skills"]["research/find-design-references"]
+        record["checksum"] = "0" * 64
+        write(lock, json.dumps(original))
+        self.command("restore", target, "--from-lock", lock, "--apply", ok=False)
+        self.assertFalse(target.exists())
+        original["skills"] = {"product/prototype": record}
+        write(lock, json.dumps(original))
+        self.command("restore", target, "--from-lock", lock, "--apply", ok=False)
+        self.assertFalse(target.exists())
+
+    def test_updating_one_skill_keeps_other_pins_and_changed_library_rules(self):
+        self.fixture_catalog({"path": "demo"})
+        write(self.library / "domains/demo/catalog.json", '{"rules": "Running a test"}')
+        rule = self.library / "domains/demo/rules/rules.md"
+        write(rule, "# Test\n\n- Original\n\nSources reviewed 2026-12-24.\n")
+        manifest = self.library / "domains/demo/skills.json"
+        specs = json.loads(manifest.read_text())
+        specs["other"] = {**specs["demo"], "path": "other"}
+        write(manifest, json.dumps(specs))
+        for name in specs:
+            write(self.library / name / "SKILL.md", skill(name))
+        self.setup("--rule", "demo/rules", "--skill", "demo/demo", "--skill", "demo/other", "--apply")
+        for name in specs:
+            write(self.library / name / "SKILL.md", skill(name) + "Changed\n")
+        write(rule, rule.read_text().replace("Original", "Changed"))
+        self.command("update", self.project, "--skill", "demo/demo", "--apply")
+        self.assertIn("Changed", (self.skills / "demo/SKILL.md").read_text())
+        self.assertEqual((self.skills / "other/SKILL.md").read_text(), skill("other"))
+        self.assertIn("Original", (self.project / ".agent-rules/demo/rules.md").read_text())
+        self.assertEqual(self.check_result(1), {"drift": [], "outdated": ["demo/rules", "demo/other"]})
+
+    def test_failed_write_rolls_back_existing_files_and_lock(self):
+        sys.path.insert(0, str(SCRIPT.parent))
+        self.addCleanup(sys.path.remove, str(SCRIPT.parent))
+        from setup_project import write_project
+        self.setup("--skill", "research/find-design-references", "--apply")
+        lock = self.project / "agents-lock.json"
+        before = {p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()}
+        folder = Path(".agents/skills/find-design-references")
+        with self.assertRaises(FileNotFoundError):
+            write_project(self.project, {folder / "SKILL.md": b"New", folder / "second": self.work / "missing"},
+                          [folder], {"AGENTS.md": (before[self.index], b"New"),
+                                     "agents-lock.json": (before[lock], b"New lock")})
+        self.assertEqual(before, {p: p.read_bytes() for p in self.project.rglob("*") if p.is_file()})

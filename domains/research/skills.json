@@ -5,7 +5,21 @@
     "ref": "611c708633301d6b9db2999787b1feacff109076",
     "path": "skills/core/firecrawl-search",
     "requires": "Firecrawl CLI and credentials",
-    "command": "firecrawl"
+    "command": "firecrawl",
+    "author": "Firecrawl",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "firecrawl"
+      ],
+      "credentials": true,
+      "paid_service": true,
+      "network": true
+    }
   },
   "firecrawl-scrape": {
     "when": "Reading specific pages with Firecrawl when the CLI and service access are available or requested.",
@@ -16,10 +30,36 @@
       "references"
     ],
     "requires": "Firecrawl CLI and credentials",
-    "command": "firecrawl"
+    "command": "firecrawl",
+    "author": "Firecrawl",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "firecrawl"
+      ],
+      "credentials": true,
+      "paid_service": true,
+      "network": true
+    }
   },
   "find-design-references": {
     "when": "Finding verified design examples for a brief. Browser search works without Firecrawl.",
-    "path": "domains/research/skills/find-design-references"
+    "path": "domains/research/skills/find-design-references",
+    "author": "vaslord",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": true
+    }
   }
 }

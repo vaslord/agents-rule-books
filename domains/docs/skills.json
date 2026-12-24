@@ -12,6 +12,18 @@
       "research.md",
       "review.md",
       "pages.md"
-    ]
+    ],
+    "author": "Metabase",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   }
 }

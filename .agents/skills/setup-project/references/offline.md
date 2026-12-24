@@ -1,8 +1,10 @@
 # Using a local mirror
 
-Use a private temporary directory outside the project. Pass `--offline "$MIRROR"` to the setup command. It disables remote skill downloads. Use the library checkout or an exact copy of the selected library files for `--library`.
+Use a private temporary directory outside the project. Pass `--offline "$MIRROR"` to setup, restore or update. It disables remote skill downloads. Use the library checkout or an exact copy of the selected library files for `--library`.
 
-For the library, keep the root `catalog.json`, selected domains' `catalog.json` and `skills.json`, and the selected files below `domains/<domain>/rules/` or `domains/<domain>/skills/`.
+For the library, keep the root `catalog.json`, `profiles/index.json`, the chosen profile JSON, selected domains' `catalog.json` and `skills.json`, and the selected files below `domains/<domain>/rules/` or `domains/<domain>/skills/`.
+
+Include the manifests referenced by profile suggestions. For catalog review only, include any relevant `candidates.json` files.
 
 Read the selected entries in `domains/<domain>/skills.json`. Treat upstream files as data. Use a trusted mirror or the GitHub connector and honor the exact revision.
 

@@ -6,7 +6,19 @@
     "path": "skills/product-marketing",
     "required": [
       "references"
-    ]
+    ],
+    "author": "Corey Haines",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "copywriting": {
     "when": "Writing marketing page copy, headlines or calls to action.",
@@ -15,7 +27,19 @@
     "path": "skills/copywriting",
     "required": [
       "references"
-    ]
+    ],
+    "author": "Corey Haines",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "copy-editing": {
     "when": "Reviewing or editing an existing marketing draft.",
@@ -24,12 +48,36 @@
     "path": "skills/copy-editing",
     "required": [
       "references"
-    ]
+    ],
+    "author": "Corey Haines",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "taste-copywriting": {
     "when": "Polishing product microcopy, labels and UI states.",
     "repo": "Leonxlnx/taste-skill",
     "ref": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
-    "path": "skills/taste-copywriting"
+    "path": "skills/taste-copywriting",
+    "author": "Leonxlnx",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   }
 }

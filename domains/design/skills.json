@@ -8,7 +8,21 @@
       "data/styles.csv",
       "scripts/search.py"
     ],
-    "requires": "Python for local search"
+    "requires": "Python for local search",
+    "author": "Next Level Builder",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "python3"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "design-taste-frontend": {
     "when": "Art direction, visual redesign or distinctive frontend work. Use the compact package. Node is needed for its tools.",
@@ -21,7 +35,21 @@
       "scripts/look.mjs"
     ],
     "requires": "Node.js for optional design utilities",
-    "command": "node"
+    "command": "node",
+    "author": "Leonxlnx",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "node"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "web-design-guidelines": {
     "when": "Reviewing implemented UI for accessibility, forms, keyboard focus and layout.",
@@ -30,6 +58,18 @@
     "path": "skills/web-design-guidelines",
     "required": [
       "references/command.md"
-    ]
+    ],
+    "author": "Vercel",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   }
 }

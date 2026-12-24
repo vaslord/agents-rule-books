@@ -8,6 +8,7 @@ LIBRARY = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(LIBRARY / ".agents/skills/setup-project/scripts"))
 from rules import prepare as render_rules
+import project_lock as locks
 
 
 def prepare(ids):
@@ -21,6 +22,8 @@ def main():
     args = parser.parse_args()
     try:
         files = prepare(args.ids)
+        lock = locks.snapshot(files, files["AGENTS.md"].encode(), library=LIBRARY)
+        files[locks.LOCK] = locks.encode(lock).decode()
         args.destination.mkdir(parents=True)
     except FileExistsError:
         parser.error("destination exists. Choose a new directory to preserve existing files")
@@ -30,8 +33,8 @@ def main():
     for relative, content in files.items():
         path = args.destination / relative
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-    print(f"Created {args.destination} with {len(files) - 1} rules")
+        path.write_bytes(content.encode("utf-8"))
+    print(f"Created {args.destination} with {len(lock['rules'])} rules")
 
 
 if __name__ == "__main__":

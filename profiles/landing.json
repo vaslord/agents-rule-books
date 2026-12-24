@@ -1,0 +1,16 @@
+{
+  "rules": [
+    "copywriting/page-copy"
+  ],
+  "optional_rules": [
+    "design/interface-review",
+    "product/user-needs",
+    "research/design-references",
+    "dev/testing/e2e"
+  ],
+  "suggested_skills": [
+    "copywriting/copywriting",
+    "design/web-design-guidelines",
+    "research/find-design-references"
+  ]
+}

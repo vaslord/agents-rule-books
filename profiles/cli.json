@@ -1,0 +1,11 @@
+{
+  "rules": [
+    "dev/testing/strategy"
+  ],
+  "optional_rules": [
+    "product/acceptance",
+    "docs/user-guides",
+    "dev/workflow/verification"
+  ],
+  "suggested_skills": []
+}

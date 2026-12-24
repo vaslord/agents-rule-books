@@ -1,0 +1,13 @@
+{
+  "rules": [
+    "architecture/boundaries",
+    "dev/testing/service-contracts"
+  ],
+  "optional_rules": [
+    "architecture/decisions",
+    "architecture/glossary",
+    "dev/delivery/rollout",
+    "dev/delivery/migrations"
+  ],
+  "suggested_skills": []
+}

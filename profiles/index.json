@@ -1,0 +1,11 @@
+{
+  "landing": "Marketing or campaign page",
+  "saas": "Customer-facing hosted product",
+  "backend-api": "Backend or public API",
+  "microservices": "Independently deployed services",
+  "mobile": "Native or cross-platform mobile application",
+  "cli": "Command-line application",
+  "library": "Reusable library or SDK",
+  "documentation": "User guides and help content",
+  "research": "Web research or design discovery"
+}

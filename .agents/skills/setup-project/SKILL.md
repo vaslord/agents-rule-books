@@ -1,6 +1,6 @@
 ---
 name: setup-project
-description: Set up a Codex project from a natural-language brief using vaslord/agents-rule-books. Select minimal project rules, build or merge AGENTS.md, and install only matching skills into the project's .agents/skills. Use for project onboarding, repository configuration, or requests to pick a rule set and local skills. Understand briefs in the user's language.
+description: Set up a Codex project from a natural-language brief using vaslord/agents-rule-books. Select minimal project rules, build or merge AGENTS.md, and install only matching skills into the project's .agents/skills. Use for project onboarding, choosing a profile, checking agents-lock.json, restoring a setup, or updating selected project skills. Understand briefs in the user's language.
 ---
 
 # Set up a project
@@ -19,15 +19,15 @@ In the examples, set `SETUP` to the absolute path of this skill's script, `LIB` 
 
 ## Select from the brief
 
-1. Run `python3 "$SETUP" --library "$LIB" catalog` and choose the applicable domains.
-2. Run `python3 "$SETUP" --library "$LIB" catalog dev design`, replacing the example domains. This reads their task descriptions. Prefix local keys with the domain. Use the returned IDs only.
-3. Choose each rule for a concrete task or risk. Choose a skill only when its workflow will actually be used. Rules and skills are independent. If nothing fits, make no changes.
-4. Distinguish business logic from service compatibility. Include release, schema, browser, or marketing work only when the project owns it. Skip stack-specific skills without matching evidence. Check tool prerequisites. A React app alone does not require view transitions. A browser flow alone does not require Playwright CLI. Choose one suitable design workflow unless distinct tasks require more.
-5. Favor existing local capabilities. Avoid duplicate skills, whole collections, and optional extras. Ask a focused question only if the answer would materially change the setup.
+1. Run `python3 "$SETUP" --library "$LIB" profiles` and `python3 "$SETUP" --library "$LIB" catalog`. Inspect the closest profile with `profiles NAME` and only relevant domains with `catalog dev design`, replacing the example names. Prefix each local rule or skill key with its domain.
+2. Use `--profile NAME` when the brief fits. It adds only the profile's default rules. Drop unrelated defaults with `--exclude-rule ID`. Add optional or cross-domain rules with `--rule ID` only for concrete responsibilities. For mixed projects, explicit IDs alone are fine. If nothing fits, make no changes.
+3. Distinguish business logic from service compatibility. Include release, schema, browser, or marketing work only when the project owns it. A React app alone does not require view transitions. A browser flow alone does not require Playwright CLI.
+4. Choose each skill independently with `--skill ID`. Suggestions are optional. Favor existing capabilities. Use only approved workflows with matching evidence. Check CLI, MCP, network, credentials and paid service requirements against the brief. Skip unrequested external integrations. Ask only when a missing fact materially changes the setup.
+5. For a catalog review, use `catalog dev architecture product --review`. Keep candidate, blocked, and deprecated entries out of all plans and installs. Never fetch them separately to bypass the catalog.
 
 ## Preview, apply, verify
 
-Preview the exact selection. Pass each ID as a separate argument.
+For an existing lock, start with the check below. Preview the full intended rule selection. Pass each ID as a separate argument.
 
 ```sh
 python3 "$SETUP" --library "$LIB" setup "$PROJECT" \
@@ -39,6 +39,18 @@ Check the paths, selected IDs, existing skills, and the proposed scope. For a re
 
 If Git cannot reach a pinned source, use an authorized mirror. See [offline sources](references/offline.md) for the exact layout. Keep the selection unchanged. If a dependency is unavailable, state the blocker and which items remain uninstalled. Do not silently substitute skills.
 
-Check the resulting `AGENTS.md`, linked `.agent-rules/` files and selected `.agents/skills/<name>/SKILL.md` files. Preserve user instructions. Generated rules and the managed index must be free of external links and citations. Keep the skill documentation separate. Recheck that only selected skill directories and required support files were added.
+Run `check` after applying. Check the resulting `AGENTS.md`, linked `.agent-rules/` files and selected `.agents/skills/<name>/SKILL.md` files. Preserve user instructions. Generated rules and the managed index must be free of external links and citations. Keep the skill documentation separate. Recheck that only selected skill directories and required support files were added.
 
 Report the target, selected rules, installed and reused skills, brief reasons, and any prerequisites still missing. Do not claim that installing instructions also configured a service.
+
+## Check, restore or update
+
+```sh
+python3 "$SETUP" --library "$LIB" check "$PROJECT"
+python3 "$SETUP" --library "$LIB" restore "$PROJECT" --from-lock "$LOCKFILE"
+python3 "$SETUP" --library "$LIB" update "$PROJECT" --skill dev/playwright-cli
+```
+
+- `check` reports local changes or missing files in `drift` and library differences in `outdated`. Investigate before writing. Keep the lock in version control. Runtime tasks need only the project index.
+- For a restore, use a matching library checkout and the saved lock. Review the preview before repeating with `--apply`. Preserve local edits. Pre-existing skills require matching files supplied by the project.
+- Update only requested, previously locked skills. Preview the exact IDs and review prerequisites before adding `--apply`. Compare changed rules separately in a temporary project. Never discard changes to resolve a conflict.

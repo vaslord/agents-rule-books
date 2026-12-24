@@ -1,0 +1,12 @@
+{
+  "rules": [
+    "dev/testing/strategy"
+  ],
+  "optional_rules": [
+    "dev/testing/domain-contracts",
+    "architecture/boundaries",
+    "architecture/glossary",
+    "docs/user-guides"
+  ],
+  "suggested_skills": []
+}

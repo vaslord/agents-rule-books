@@ -89,7 +89,7 @@ class LibraryTests(unittest.TestCase):
             sample = read(ROOT / "README.md").split("```md\n")[1].split("```")[0]
             self.assertEqual(read(out / "AGENTS.md"), sample)
             files = {p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file()}
-            self.assertEqual(files, {"AGENTS.md"} | {f".agent-rules/{key}.md" for key in ids})
+            self.assertEqual(files, {"AGENTS.md", "agents-lock.json"} | {f".agent-rules/{key}.md" for key in ids})
 
     def test_legacy_ids_and_duplicate_rules(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,18 @@
+{
+  "profile": "microservices",
+  "brief": "Two independently deployed microservices. Clarify service boundaries, verify consumer compatibility and record the architecture decision. We do not handle rollout or persistence.",
+  "expected_rules": [
+    "architecture/boundaries",
+    "dev/testing/service-contracts",
+    "architecture/decisions"
+  ],
+  "forbidden_rules": [
+    "dev/delivery/rollout",
+    "dev/testing/transactions"
+  ],
+  "expected_skills": [],
+  "forbidden_skills": [
+    "architecture/domain-modeling"
+  ],
+  "max_skills": 0
+}

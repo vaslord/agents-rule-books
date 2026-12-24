@@ -7,7 +7,19 @@
     "required": [
       "rules",
       "REFERENCE.md"
-    ]
+    ],
+    "author": "Vercel",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "vercel-react-view-transitions": {
     "when": "Implementing React view transitions on a compatible stack. Skip for generic animations.",
@@ -17,7 +29,19 @@
     "required": [
       "references",
       "REFERENCE.md"
-    ]
+    ],
+    "author": "Vercel",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   },
   "playwright-cli": {
     "when": "Running browser journeys, inspecting the UI or authoring browser E2E tests with the Playwright CLI.",
@@ -28,6 +52,20 @@
       "references/test-generation.md"
     ],
     "requires": "Playwright CLI and a compatible browser",
-    "command": "playwright-cli"
+    "command": "playwright-cli",
+    "author": "Microsoft",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "playwright-cli"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
   }
 }

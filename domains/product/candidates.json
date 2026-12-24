@@ -1,0 +1,24 @@
+{
+  "prototype": {
+    "when": "Test one open product question with a disposable UI or logic prototype.",
+    "repo": "mattpocock/skills",
+    "ref": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    "path": "skills/engineering/prototype",
+    "required": [
+      "LOGIC.md",
+      "UI.md"
+    ],
+    "author": "Matt Pocock",
+    "origin": "curated-discovery",
+    "status": "candidate",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  }
+}

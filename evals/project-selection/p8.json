@@ -1,0 +1,18 @@
+{
+  "profile": "documentation",
+  "brief": "Write step-by-step Metabase end-user documentation using the Metabase documentation workflow. No product implementation or promotion.",
+  "expected_rules": [
+    "docs/user-guides"
+  ],
+  "forbidden_rules": [
+    "copywriting/page-copy",
+    "dev/testing/e2e"
+  ],
+  "expected_skills": [
+    "docs/metabase-docs"
+  ],
+  "forbidden_skills": [
+    "copywriting/copywriting"
+  ],
+  "max_skills": 1
+}

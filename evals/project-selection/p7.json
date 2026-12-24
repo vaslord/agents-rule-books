@@ -1,0 +1,18 @@
+{
+  "profile": "library",
+  "brief": "A reusable SDK. Choose the test strategy for pricing business rules behind a public module interface. Maintain a glossary of business terms. No services or database.",
+  "expected_rules": [
+    "dev/testing/strategy",
+    "dev/testing/domain-contracts",
+    "architecture/glossary"
+  ],
+  "forbidden_rules": [
+    "dev/testing/service-contracts",
+    "dev/testing/transactions"
+  ],
+  "expected_skills": [],
+  "forbidden_skills": [
+    "architecture/domain-modeling"
+  ],
+  "max_skills": 0
+}

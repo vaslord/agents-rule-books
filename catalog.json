@@ -3,5 +3,7 @@
   "design": "Interface design, accessibility, and visual review",
   "copywriting": "Marketing copy, product positioning, and editing",
   "docs": "User guides, product facts, and documentation review",
-  "research": "Web research and design references for a project brief"
+  "research": "Web research and design references for a project brief",
+  "architecture": "Module boundaries, dependency direction, domain terminology and decision records",
+  "product": "User needs, scope, acceptance criteria and throwaway prototypes"
 }

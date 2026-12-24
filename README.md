@@ -12,6 +12,7 @@ For a read-only recommendation, add “Plan only.” Codex interprets the descri
 
 ```sh
 setup=.agents/skills/setup-project/scripts/setup_project.py
+python3 "$setup" profiles
 python3 "$setup" catalog dev design
 python3 "$setup" setup ../storefront \
   --rule dev/testing/e2e --rule design/interface-review \
@@ -28,10 +29,51 @@ Append `--apply` to the last command to write files. Omit all `--skill` argument
 
 Use Python 3.8+ and a recent Git with sparse checkout for remote Git sources. The helper fetches pinned skill directories or a checksum-verified release, validates them in temporary storage, and then writes to the project. It runs no upstream installer. For restricted environments see [offline sources](.agents/skills/setup-project/references/offline.md).
 
+## Project profiles
+
+Choose the closest [profile](profiles/index.json) for the brief. Start from its defaults, exclude irrelevant rules, then add specific risks. Only explicit `--skill` IDs can install a skill.
+
+| Profile | Default rules |
+| --- | --- |
+| [landing](profiles/landing.json) | Marketing page copy |
+| [saas](profiles/saas.json) | Acceptance criteria |
+| [backend-api](profiles/backend-api.json) | Test strategy |
+| [microservices](profiles/microservices.json) | Module boundaries and service contracts |
+| [mobile](profiles/mobile.json) | Acceptance criteria |
+| [cli](profiles/cli.json) | Test strategy |
+| [library](profiles/library.json) | Test strategy |
+| [documentation](profiles/documentation.json) | User guides |
+| [research](profiles/research.json) | Choose a specific rule or skill from the brief |
+
+```sh
+python3 "$setup" profiles microservices
+python3 "$setup" setup ../orders --profile microservices \
+  --exclude-rule architecture/boundaries --rule dev/delivery/rollout
+```
+
+This preview covers service compatibility and safe rollout. A profile never installs suggested skills. Include the full desired rule list when replacing an existing selection. A skills-only run keeps the current rules.
+
+## Check, update and reproduce a setup
+
+Commit the generated `agents-lock.json` with the project. It records the profile, selected rule hashes, managed index hash, skill sources, revisions and content checksums. A Git checkout also records the library revision. The lock is used during setup and maintenance. Agents doing project work can skip it.
+
+```sh
+python3 "$setup" check ../storefront
+python3 "$setup" update ../storefront --skill dev/playwright-cli
+python3 "$setup" restore ../storefront-copy --from-lock ../storefront/agents-lock.json
+```
+
+- **Check** exits nonzero for local changes or missing files (`drift`) and differences from the library (`outdated`). Instructions outside the managed section are ignored.
+- **Update** previews changes to the named locked skills using approved pins in the supplied library. Other skills and rules stay in place. Compare rule updates separately in a fresh directory.
+- **Restore** needs a trusted checkout matching the locked rules and pins. Start with `library_revision` when available. Supply an older lock and matching checkout to roll back clean managed files. The helper verifies staged content before writing. Skills reused from the project are marked `pre-existing` and require matching local files.
+- Review paths, dependencies and replacements before repeating an update or restore with `--apply`. Resolve local edits first. Unselected files remain in place. Previously managed skills remain tracked during setup.
+
 ## Domains
 
 | Domain | Rules | Optional skills |
 | --- | --- | --- |
+| [Architecture](domains/architecture/catalog.json) | [Boundaries, domain vocabulary, decisions](domains/architecture/rules) | [Domain modeling candidate](domains/architecture/SKILLS.md) |
+| [Product](domains/product/catalog.json) | [User needs, acceptance criteria, prototyping](domains/product/rules) | [Prototype candidate](domains/product/SKILLS.md) |
 | [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [React and Playwright CLI](domains/dev/SKILLS.md) |
 | [Design](domains/design/catalog.json) | [Interface review](domains/design/rules/interface-review.md) | [UI UX Pro Max, Taste Skill, Web Design Guidelines](domains/design/SKILLS.md) |
 | [Copywriting](domains/copywriting/catalog.json) | [Marketing pages](domains/copywriting/rules/page-copy.md) | [Positioning, writing, editing, and interface copy](domains/copywriting/SKILLS.md) |
@@ -39,6 +81,15 @@ Use Python 3.8+ and a recent Git with sparse checkout for remote Git sources. Th
 | [Research](domains/research/catalog.json) | [Website references](domains/research/rules/design-references.md) | [Find design references and Firecrawl](domains/research/SKILLS.md) |
 
 A **rule** is a short instruction for a recurring task. A **skill** is an optional workflow or tool integration. Each domain has a readable `SKILLS.md` and an installable `skills.json` manifest. The documentation snapshots in the list are historical references. Use `docs/metabase-docs` for current work.
+
+### Review and approval
+
+`python3 "$setup" catalog dev architecture product --review` shows review metadata, including three [Matt Pocock](https://github.com/mattpocock/skills) candidates. [Domain modeling](domains/architecture/candidates.json), [diagnosing bugs](domains/dev/candidates.json) and [prototype](domains/product/candidates.json) are review-only. They live outside installation manifests so older installers also skip them.
+
+- `candidate` records a proposed workflow. Keep it in the domain's `candidates.json`. Check the author, pinned files, behavior, tools and service costs before seeking approval.
+- `approved` allows selection for a matching task. After explicit approval, move the entry into `skills.json`, update its status and review date, and refresh `SKILLS.md`.
+- `deprecated` and `blocked` entries are excluded from normal discovery and installation. Missing and unknown statuses also prevent installation.
+- Each entry records `author`, `origin`, `reviewed_at`, `verified_in_project`, and runtime dependencies for CLI, MCP, credentials, network and paid services. Mark project verification only after confirmed use. Review dates indicate a catalog check. CLI detection is advisory.
 
 ### Skill sources and prerequisites
 
@@ -74,7 +125,7 @@ The rules-only assembler validates the selection before creating a new directory
 
 ### Rules-only output
 
-The example produces three files under `.agent-rules/` and this `AGENTS.md`.
+The example produces `agents-lock.json`, three files under `.agent-rules/` and this `AGENTS.md`.
 
 ```md
 # Project rules
@@ -98,11 +149,19 @@ The project index contains only routing instructions and local links. The rule f
 3. Build the short index above using the selected task descriptions and relative paths. For existing projects, merge the relevant entries into the existing instructions.
 4. Check that the selected IDs and local files match exactly. Keep the library's own `AGENTS.md`, catalogs, and skills out of the project.
 
+## Evaluate project selection
+
+Use [nine project briefs](evals/project-selection) to test the agent's choices independently of the installer tests.
+
+1. Run `python3 evals/score.py --briefs`. Give the agent only the brief text, the library and an empty target per case.
+2. Ask for a preview and save its raw JSON under the case ID, for example `../reports/p1.json`. Keep reports outside the library.
+3. Run `python3 evals/score.py ../reports`. Missing reports, wrong profiles, missing or forbidden IDs, unapproved skills, excess skills and applied plans fail the run.
+
 ## Maintaining the library
 
 - Register each domain in [catalog.json](catalog.json). Give it a local `catalog.json`, a `rules/` directory, a `SKILLS.md` list, and a `skills.json` manifest. Pin the source revision, check its declared skill name and support files, and record runtime prerequisites. See [the development manifest](domains/dev/skills.json).
 - Keep one task per rule. Use a stable key, a plain task description, and a source for every directive. Follow the [E2E example](domains/dev/rules/testing/e2e.md) for citation syntax. Update the review date after checking the sources.
 - Run `python3 -B -m unittest discover -s tests` to check catalog coverage, references, and project output offline. Recheck external links separately.
-- To refresh a project, build its IDs into a new directory and review the diff before merging changes.
+- Check profile defaults, optional rules and suggestions against real tasks. Re-run the project selection evaluation after changing selection guidance.
 
 The original development rules draw on [Vercel's testing guidance](https://github.com/vercel/next.js/blob/canary/AGENTS.md#writing-tests) and [Evgeny Matsyuk's article](https://habr.com/ru/articles/1124186/) on testing and safe releases.

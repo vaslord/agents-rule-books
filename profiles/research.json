@@ -1,0 +1,12 @@
+{
+  "rules": [],
+  "optional_rules": [
+    "research/design-references",
+    "product/user-needs"
+  ],
+  "suggested_skills": [
+    "research/find-design-references",
+    "research/firecrawl-search",
+    "research/firecrawl-scrape"
+  ]
+}

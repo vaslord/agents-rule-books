@@ -1,0 +1,14 @@
+{
+  "rules": [
+    "product/acceptance"
+  ],
+  "optional_rules": [
+    "dev/testing/e2e",
+    "design/interface-review",
+    "product/prototypes",
+    "dev/delivery/feature-flags"
+  ],
+  "suggested_skills": [
+    "design/ui-ux-pro-max"
+  ]
+}

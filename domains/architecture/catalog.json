@@ -1,0 +1,5 @@
+{
+  "boundaries": "Splitting responsibilities or changing dependencies between modules",
+  "glossary": "Resolving ambiguous business terms or maintaining a glossary",
+  "decisions": "Recording a consequential design decision or replacing an earlier one"
+}

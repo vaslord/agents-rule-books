@@ -1,0 +1,18 @@
+{
+  "profile": "backend-api",
+  "brief": "A single backend API. Our test strategy must cover real database transactions and a schema migration with older versions running. No independently deployed peers or UI.",
+  "expected_rules": [
+    "dev/testing/transactions",
+    "dev/delivery/migrations",
+    "dev/testing/strategy"
+  ],
+  "forbidden_rules": [
+    "dev/testing/service-contracts",
+    "design/interface-review"
+  ],
+  "expected_skills": [],
+  "forbidden_skills": [
+    "dev/playwright-cli"
+  ],
+  "max_skills": 0
+}

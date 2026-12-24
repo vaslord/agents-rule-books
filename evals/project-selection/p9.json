@@ -1,0 +1,19 @@
+{
+  "profile": "research",
+  "brief": "Web research only. Use the design reference workflow to find and verify website examples for a design brief using browser search. No Firecrawl, paid services or API keys.",
+  "expected_rules": [
+    "research/design-references"
+  ],
+  "forbidden_rules": [
+    "copywriting/page-copy",
+    "design/interface-review"
+  ],
+  "expected_skills": [
+    "research/find-design-references"
+  ],
+  "forbidden_skills": [
+    "research/firecrawl-search",
+    "research/firecrawl-scrape"
+  ],
+  "max_skills": 1
+}

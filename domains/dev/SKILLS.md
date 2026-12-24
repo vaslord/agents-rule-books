@@ -13,3 +13,7 @@ The React skills come from the Vercel collection. Playwright CLI is an independe
 For a UI audit, see [Design skills](../design/SKILLS.md).
 
 Links checked 2026-12-24.
+
+## Candidates for review only
+
+- [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs) by Matt Pocock. Investigate a reproducible defect or performance regression. Installation is disabled.

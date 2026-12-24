@@ -1,0 +1,18 @@
+{
+  "rules": [
+    "product/acceptance"
+  ],
+  "optional_rules": [
+    "dev/testing/e2e",
+    "dev/testing/domain-contracts",
+    "dev/delivery/feature-flags",
+    "dev/delivery/rollout",
+    "design/interface-review",
+    "architecture/boundaries"
+  ],
+  "suggested_skills": [
+    "dev/playwright-cli",
+    "dev/vercel-react-best-practices",
+    "design/web-design-guidelines"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "rules": [
+    "docs/user-guides"
+  ],
+  "optional_rules": [
+    "product/user-needs",
+    "architecture/glossary"
+  ],
+  "suggested_skills": [
+    "docs/metabase-docs"
+  ]
+}
