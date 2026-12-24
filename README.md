@@ -26,7 +26,7 @@ Append `--apply` to the last command to write files. Omit all `--skill` argument
 - **Skills** live in `.agents/skills/<name>/`. Their own upstream documentation and necessary resources stay together. The helper reuses existing local skills and leaves unrelated files intact. It never removes old skills or installs system tools.
 - **Dependencies** appear in the preview. Installing a skill does not configure browsers, service accounts, credentials, or MCP servers.
 
-Use Python 3.8+ and Git for remote Git sources. The helper fetches pinned skill directories or a checksum-verified release, validates them in temporary storage, and then writes to the project. It runs no upstream installer. For restricted environments see [offline sources](.agents/skills/setup-project/references/offline.md).
+Use Python 3.8+ and a recent Git with sparse checkout for remote Git sources. The helper fetches pinned skill directories or a checksum-verified release, validates them in temporary storage, and then writes to the project. It runs no upstream installer. For restricted environments see [offline sources](.agents/skills/setup-project/references/offline.md).
 
 ## Domains
 

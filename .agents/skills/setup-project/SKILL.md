@@ -13,7 +13,7 @@ Use the bundled `scripts/setup_project.py` with Python 3.8+. Locate the **librar
 
 - When running from the library's own checkout, the script finds it automatically.
 - Otherwise use a trusted checkout of `vaslord/agents-rule-books`. If unavailable, clone `https://github.com/vaslord/agents-rule-books.git` with `git clone --depth 1` into a temporary directory outside the project. Use the same revision throughout the run.
-- If shell access to GitHub is blocked, use the GitHub connector to read the public library at a single commit. Recreate just the required catalog, rule and local skill paths in a temporary directory. Never bypass TLS checks.
+- If shell access to GitHub is blocked, use the GitHub connector to read the public library at a single commit. Recreate just the required catalog, rule and local skill paths in a temporary directory. When Git needs the environment’s trusted CA bundle, use the existing SSL_CERT_FILE as GIT_SSL_CAINFO if unset. Never bypass TLS checks.
 
 In the examples, set `SETUP` to the absolute path of this skill's script, `LIB` to the library checkout, and `PROJECT` to the target.
 

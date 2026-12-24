@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import os
 import re
 import shutil
 import subprocess
@@ -66,9 +67,15 @@ def checkout(spec, paths, temp, offline):
         return offline / repo / rev
     root = temp / "git" / repo / rev
 
+    env = os.environ.copy()
+    if env.get("SSL_CERT_FILE"):
+        env.setdefault("GIT_SSL_CAINFO", env["SSL_CERT_FILE"])
+
     def git(*args):
         subprocess.run(["git", "-C", str(root), *args], check=True, timeout=180,
-                       stdout=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+                       env=env, stdout=subprocess.DEVNULL, stdin=subprocess.DEVNULL)
+
+    patterns = ["/" + path for path in paths]
 
     if not root.exists():
         root.mkdir(parents=True)
@@ -77,7 +84,11 @@ def checkout(spec, paths, temp, offline):
         git("config", "remote.origin.promisor", "true")
         git("config", "remote.origin.partialclonefilter", "blob:none")
         git("fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none", "origin", rev)
-    git("checkout", "--quiet", rev, "--", *paths)
+        # A detached sparse checkout prefetches selected blobs in one batch.
+        git("sparse-checkout", "set", "--no-cone", *patterns)
+        git("checkout", "--quiet", "--detach", rev)
+    else:
+        git("sparse-checkout", "add", *patterns)
     return root
 
 
