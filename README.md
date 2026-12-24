@@ -32,13 +32,28 @@ Use Python 3.8+ and a recent Git with sparse checkout for remote Git sources. Th
 
 | Domain | Rules | Optional skills |
 | --- | --- | --- |
-| [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [React, Playwright, PactFlow, LaunchDarkly](domains/dev/SKILLS.md) |
+| [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [React and Playwright CLI](domains/dev/SKILLS.md) |
 | [Design](domains/design/catalog.json) | [Interface review](domains/design/rules/interface-review.md) | [UI UX Pro Max, Taste Skill, Web Design Guidelines](domains/design/SKILLS.md) |
 | [Copywriting](domains/copywriting/catalog.json) | [Marketing pages](domains/copywriting/rules/page-copy.md) | [Positioning, writing, editing, and interface copy](domains/copywriting/SKILLS.md) |
 | [Documentation](domains/docs/catalog.json) | [User guides](domains/docs/rules/user-guides.md) | [Metabase writing and review skills](domains/docs/SKILLS.md) |
 | [Research](domains/research/catalog.json) | [Website references](domains/research/rules/design-references.md) | [Find design references and Firecrawl](domains/research/SKILLS.md) |
 
 A **rule** is a short instruction for a recurring task. A **skill** is an optional workflow or tool integration. Each domain has a readable `SKILLS.md` and an installable `skills.json` manifest. The documentation snapshots in the list are historical references. Use `docs/metabase-docs` for current work.
+
+### Skill sources and prerequisites
+
+The 14 entries below were checked against their pinned instructions on 2026-12-24. None requires an external MCP server. Some still use online services. A citation in a rule does not add a skill to the installation catalog.
+
+| Origin | Installable skills | Runtime requirements |
+| --- | --- | --- |
+| [Vercel](domains/dev/SKILLS.md) | `vercel-react-best-practices`, `vercel-react-view-transitions`, `web-design-guidelines` | React features depend on framework support. UI review uses bundled guidance. |
+| [Microsoft](domains/dev/SKILLS.md) | `playwright-cli` | Browser and Playwright CLI or a compatible local Playwright installation. |
+| [UI UX Pro Max](domains/design/SKILLS.md) | `ui-ux-pro-max` | Python 3 for local search. |
+| [Taste Skill](domains/design/SKILLS.md) | `design-taste-frontend`, `taste-copywriting` | Node.js for the design tools. The writing guide works independently. |
+| [Marketing Skills](domains/copywriting/SKILLS.md) | `product-marketing`, `copywriting`, `copy-editing` | Product and audience context. |
+| [Metabase](domains/docs/SKILLS.md) | `metabase-docs` | Current replacement for the two historical skills. Shared style files are included. |
+| [Firecrawl](domains/research/SKILLS.md) | `firecrawl-search`, `firecrawl-scrape` | Firecrawl CLI and service access. Requests can consume credits. |
+| [Local workflow](domains/research/skills/find-design-references/SKILL.md) | `find-design-references` | Browser and search are sufficient. Firecrawl and Mobbin are optional. |
 
 ## Export rules only
 
