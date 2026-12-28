@@ -12,7 +12,7 @@
   ],
   "expected_skills": [],
   "forbidden_skills": [
-    "dev/playwright-cli"
+    "web-dev/playwright-cli"
   ],
   "max_skills": 0
 }

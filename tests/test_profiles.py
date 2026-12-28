@@ -39,7 +39,7 @@ class ProfileTests(unittest.TestCase):
                     candidates.add(key)
                 if entry["status"] == "approved":
                     approved.add(key)
-        self.assertIn("dev/playwright-cli", approved)
+        self.assertIn("web-dev/playwright-cli", approved)
         self.assertFalse({"dev/pactflow", "dev/launchdarkly-guarded-rollout"} & approved)
         self.assertIn("architecture/domain-modeling", approved)
         self.assertTrue({"product/prototype", "dev/diagnosing-bugs"} <= candidates)
@@ -71,5 +71,5 @@ class ProfileTests(unittest.TestCase):
                             {"selected_rules": case["expected_rules"] + case["forbidden_rules"]},
                             {"selected_skills": case["expected_skills"] + case["forbidden_skills"]},
                             {"selected_skills": ["product/prototype"]},
-                            {"selected_skills": ["dev/playwright-cli"] * (case["max_skills"] + 1)}]:
+                            {"selected_skills": ["web-dev/playwright-cli"] * (case["max_skills"] + 1)}]:
                 self.assertTrue(evaluate(case, {**valid, **invalid}))

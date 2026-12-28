@@ -1,0 +1,21 @@
+{
+  "profile": "saas",
+  "brief": "A React SaaS product. Define acceptance criteria and refactor contradictory component state. Investigate excessive React renders. No browser tests or animations.",
+  "expected_rules": [
+    "product/acceptance",
+    "web-dev/react-state"
+  ],
+  "forbidden_rules": [
+    "game-dev/godot-scenes",
+    "dev/testing/e2e"
+  ],
+  "expected_skills": [
+    "web-dev/vercel-react-best-practices"
+  ],
+  "forbidden_skills": [
+    "game-dev/godot-ui",
+    "web-dev/vercel-react-view-transitions",
+    "web-dev/playwright-cli"
+  ],
+  "max_skills": 1
+}

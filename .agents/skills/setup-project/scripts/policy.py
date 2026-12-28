@@ -57,9 +57,26 @@ def describe(library, domains, review=False):
     return result
 
 
+# Only these IDs moved. Never expose a new web skill under dev by accident.
+WEB_ALIASES = {
+    "dev/" + name: "web-dev/" + name
+    for name in ("playwright-cli", "vercel-react-best-practices", "vercel-react-view-transitions")
+}
+
+
+def canonical_skill(key):
+    return WEB_ALIASES.get(key, key)
+
+
+def resolve_skill_ids(ids, locked):
+    """Keep the original key in existing locks and use canonical IDs in new ones."""
+    existing = {canonical_skill(key): key for key in locked}
+    return list(dict.fromkeys(existing.get(key, key) for key in map(canonical_skill, ids)))
+
+
 def selection(library, ids):
     skills = {}
-    for key in dict.fromkeys(ids):
+    for key in dict.fromkeys(map(canonical_skill, ids)):
         domain, _, name = key.partition("/")
         spec = load_domain(library, domain).get(name)
         if not SLUG.fullmatch(name) or not spec:

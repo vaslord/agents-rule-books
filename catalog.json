@@ -1,5 +1,7 @@
 {
-  "dev": "Software development, testing, data migrations, and releases",
+  "dev": "Shared testing, verification, data migrations and releases",
+  "web-dev": "React, Next.js and browser workflows with Playwright CLI",
+  "game-dev": "Game development with Godot 4, GDScript and C#",
   "design": "Interface design, accessibility, and visual review",
   "copywriting": "Marketing copy, product positioning, and editing",
   "docs": "User guides, product facts, and documentation review",

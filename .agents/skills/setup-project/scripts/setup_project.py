@@ -12,7 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 from rules import HEADER, prepare
 from sources import check_skill, stage
-from policy import describe, profiles, selection
+from policy import describe, profiles, resolve_skill_ids, selection
 import project_lock as locks
 from project_lock import SKILLS, BEGIN, END, LOCK, safe
 
@@ -167,6 +167,8 @@ def setup(args, library):
         return {"drift": locks.drift(project, old), "outdated": outdated(library, old)}
 
     frozen = locks.decode(args.from_lock.read_bytes()) if args.command == "restore" else None
+    if not frozen:
+        args.skill = resolve_skill_ids(args.skill, old["skills"] if old else {})
     updating = set(args.skill) if args.command == "update" else set()
     issues = locks.drift(project, old) if old else []
     if issues and not frozen:

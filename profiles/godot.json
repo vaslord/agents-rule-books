@@ -1,0 +1,19 @@
+{
+  "rules": [
+    "dev/workflow/verification"
+  ],
+  "optional_rules": [
+    "game-dev/godot-scenes",
+    "dev/testing/strategy",
+    "product/prototypes",
+    "architecture/boundaries"
+  ],
+  "suggested_skills": [
+    "game-dev/godot-project-setup",
+    "game-dev/scene-organization",
+    "game-dev/gdscript-patterns",
+    "game-dev/csharp-godot",
+    "game-dev/godot-testing",
+    "game-dev/godot-debugging"
+  ]
+}
