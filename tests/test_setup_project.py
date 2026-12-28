@@ -369,3 +369,55 @@ class SetupTest(unittest.TestCase):
         self.assertEqual((folder / "ADR-FORMAT.md").read_text(), "Existing conventions")
         self.assertFalse((folder / "references").exists())
         self.assertFalse((self.project / "agents-lock.json").exists())
+
+    def test_godot_profile_is_opt_in_and_keeps_reference_files(self):
+        plan = self.setup("--profile", "godot")
+        self.assertEqual(plan["install"], [])
+        self.assertEqual(plan["selected_rules"], ["dev/workflow/verification"])
+        entries = self.command("catalog", "game-dev", "--review")["game-dev"]["skills"]
+        self.assertEqual(len(entries), 60)
+        self.assertEqual({s["repo"] for s in entries.values()}, {"jame581/GodotPrompter"})
+        self.assertEqual(len({s["ref"] for s in entries.values()}), 1)
+        for name, spec in entries.items():
+            self.assertEqual(spec["path"], "skills/" + name)
+            self.assertEqual(spec["status"], "approved")
+        spec = entries["godot-testing"]
+        folder = self.mirror / spec["repo"] / spec["ref"] / spec["path"]
+        write(folder / "SKILL.md", skill("godot-testing"))
+        args = ("--profile", "godot", "--skill", "game-dev/godot-testing",
+                "--offline", self.mirror, "--apply")
+        self.assertIn("support path", self.setup(*args, ok=False))
+        self.assertFalse(self.project.exists())
+        for rel in spec["required"]:
+            write(folder / rel, "reference")
+        self.assertEqual(self.setup(*args)["install"], ["godot-testing"])
+        self.assertEqual(list(self.skills.iterdir()), [self.skills / "godot-testing"])
+        self.assertTrue((self.skills / "godot-testing/gut-reference.md").is_file())
+        self.assertEqual(self.command("check", self.project), {"drift": [], "outdated": []})
+
+    def test_web_aliases_preserve_old_locks_and_avoid_duplicate_installs(self):
+        catalogs = self.command("catalog", "dev", "web-dev")
+        for name in ("playwright-cli", "vercel-react-best-practices", "vercel-react-view-transitions"):
+            self.assertNotIn(name, catalogs["dev"]["skills"])
+            self.assertIn(name, catalogs["web-dev"]["skills"])
+            plan = self.setup("--skill", "dev/" + name, "--skill", "web-dev/" + name)
+            self.assertEqual(plan["selected_skills"], ["web-dev/" + name])
+        old, new = "dev/playwright-cli", "web-dev/playwright-cli"
+        spec = self.command("catalog", "web-dev", "--review")["web-dev"]["skills"]["playwright-cli"]
+        folder = self.mirror / spec["repo"] / spec["ref"] / spec["path"]
+        write(folder / "SKILL.md", skill("playwright-cli"))
+        for rel in spec["required"]:
+            write(folder / rel, "reference")
+        apply = ("--offline", self.mirror, "--apply")
+        self.setup("--skill", old, *apply)
+        path = self.project / "agents-lock.json"
+        lock = json.loads(path.read_bytes())
+        lock["skills"][old] = lock["skills"].pop(new)
+        write(path, json.dumps(lock, indent=2) + "\n")
+        self.assertEqual(self.command("check", self.project)["outdated"], [])
+        self.assertEqual(self.setup("--skill", new, *apply)["reuse"], ["playwright-cli"])
+        self.command("update", self.project, "--skill", new, *apply)
+        self.assertEqual(json.loads(path.read_bytes()), lock)
+        restored = self.work / "restored"
+        self.command("restore", restored, "--from-lock", path, *apply)
+        self.assertEqual(json.loads((restored / "agents-lock.json").read_bytes()), lock)

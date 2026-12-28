@@ -1,0 +1,1453 @@
+{
+  "using-godot-prompter": {
+    "when": "Choose a GodotPrompter workflow and check how the agent discovers skills.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/using-godot-prompter",
+    "required": [
+      "references/antigravity-tools.md",
+      "references/codex-tools.md",
+      "references/copilot-tools.md",
+      "references/cursor-tools.md",
+      "references/gemini-tools.md",
+      "references/installation.md",
+      "references/skill-index.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-project-setup": {
+    "when": "Start a Godot 4 project with folders, input actions and autoloads.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-project-setup",
+    "required": [],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-grill": {
+    "when": "Resolve open design decisions before implementing a game system.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-grill",
+    "required": [],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-brainstorming": {
+    "when": "Plan a feature, its scene tree and implementation tasks.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-brainstorming",
+    "required": [
+      "references/example-chest.md",
+      "references/node-selection.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Can store a declined project instruction prompt in ~/.godot-prompter/state/",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-mentor": {
+    "when": "Teach Godot concepts while building a feature.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-mentor",
+    "required": [
+      "references/editor-navigation.md",
+      "references/editor-recipes.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Can store teaching preferences in ~/.godot-prompter/state/",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "scene-organization": {
+    "when": "Split scenes, compose nodes and define ownership.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/scene-organization",
+    "required": [],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "component-system": {
+    "when": "Extract reusable behaviors into node components.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/component-system",
+    "required": [],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "dependency-injection": {
+    "when": "Choose how scenes receive collaborators and resources.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/dependency-injection",
+    "required": [
+      "references/autoloads.md",
+      "references/export-injection.md",
+      "references/scene-injection.md",
+      "references/service-locator.md",
+      "references/testing-with-di.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "event-bus": {
+    "when": "Route events between otherwise independent nodes.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/event-bus",
+    "required": [
+      "references/anti-patterns.md",
+      "references/testing.md",
+      "references/typed-signals.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "state-machine": {
+    "when": "Model explicit states and transitions.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/state-machine",
+    "required": [
+      "references/hierarchical-and-parallel.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "resource-pattern": {
+    "when": "Define custom Resources for game data.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/resource-pattern",
+    "required": [
+      "references/collections.md",
+      "references/configuration-pattern.md",
+      "references/editor-integration.md",
+      "references/saving-resources.md",
+      "references/sharing-vs-unique.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "gdscript-patterns": {
+    "when": "Write typed GDScript with exports, signals and coroutines.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/gdscript-patterns",
+    "required": [
+      "references/abstract-classes.md",
+      "references/common-idioms.md",
+      "references/export-annotations.md",
+      "references/lambda-functions.md",
+      "references/super-in-virtual-methods.md",
+      "references/variadic-functions.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "gdscript-advanced": {
+    "when": "Optimize GDScript and work with editor tools and metaprogramming.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/gdscript-advanced",
+    "required": [
+      "references/metaprogramming-recipes.md",
+      "references/profiler-recipes.md",
+      "references/tool-script-recipes.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "csharp-godot": {
+    "when": "Set up Godot .NET or connect C# and GDScript.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/csharp-godot",
+    "required": [
+      "references/gdscript-interop.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot .NET and a compatible .NET SDK for C# builds",
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "dotnet"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "csharp-signals": {
+    "when": "Declare, emit and await Godot signals in C#.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/csharp-signals",
+    "required": [
+      "references/awaiting-signals.md",
+      "references/connecting-gdscript-signals.md",
+      "references/custom-signal-patterns.md",
+      "references/disconnecting.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot .NET and a compatible .NET SDK for C# builds",
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "dotnet"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "multithreading": {
+    "when": "Move expensive work off the main thread.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/multithreading",
+    "required": [
+      "references/pitfalls.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "gdextension": {
+    "when": "Build native Godot extensions in C++ or Rust.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/gdextension",
+    "required": [
+      "references/debugging-native.md",
+      "references/rust-gdext.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Matching native bindings and a C++ or Rust build toolchain",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "addon-development": {
+    "when": "Build editor plugins and tool scripts.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/addon-development",
+    "required": [
+      "references/dock-panels.md",
+      "references/gizmos-deep-dive.md",
+      "references/inspector-plugins.md",
+      "references/testing-plugins.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "math-essentials": {
+    "when": "Work with vectors, transforms and interpolation.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/math-essentials",
+    "required": [
+      "references/curves-and-paths.md",
+      "references/game-math-recipes.md",
+      "references/random-numbers.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "input-handling": {
+    "when": "Map actions and process keyboard, controller and touch input.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/input-handling",
+    "required": [
+      "references/action-rebinding.md",
+      "references/event-propagation.md",
+      "references/gamepad.md",
+      "references/input-buffering.md",
+      "references/mouse.md",
+      "references/touch.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "player-controller": {
+    "when": "Implement 2D or 3D player movement.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/player-controller",
+    "required": [
+      "references/common-movement-recipes.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "physics-system": {
+    "when": "Configure bodies, collisions, raycasts and physics interpolation.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/physics-system",
+    "required": [
+      "references/area-recipes.md",
+      "references/collision-layers.md",
+      "references/collision-shapes.md",
+      "references/interpolation-camera.md",
+      "references/interpolation-tuning.md",
+      "references/jolt-differences.md",
+      "references/ragdoll-recipes.md",
+      "references/raycasting-recipes.md",
+      "references/rigidbody-recipes.md",
+      "references/softbody-recipes.md",
+      "references/staticbody-recipes.md",
+      "references/troubleshooting.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "ai-navigation": {
+    "when": "Implement pathfinding, steering and avoidance.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/ai-navigation",
+    "required": [
+      "references/async-baking.md",
+      "references/behavior-trees.md",
+      "references/chase-attack.md",
+      "references/navigation-agent-3d.md",
+      "references/patrol-patterns.md",
+      "references/steering-behaviors.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "ability-system": {
+    "when": "Model abilities, costs, cooldowns and effects.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/ability-system",
+    "required": [
+      "references/stat-modifiers.md",
+      "references/tags-and-conditions.md",
+      "references/ui-binding.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "inventory-system": {
+    "when": "Implement items, stacks and inventory transactions.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/inventory-system",
+    "required": [
+      "references/core-classes.md",
+      "references/equipment.md",
+      "references/serialization.md",
+      "references/ui-binding.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "dialogue-system": {
+    "when": "Build a dialogue system without a third-party addon.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/dialogue-system",
+    "required": [
+      "references/branching-and-conditions.md",
+      "references/dialogue-manager.md",
+      "references/external-formats.md",
+      "references/ui-presentation.md",
+      "references/variable-interpolation.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "procedural-generation": {
+    "when": "Generate levels or terrain using noise and seeded randomness.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/procedural-generation",
+    "required": [
+      "references/bsp-dungeons.md",
+      "references/cellular-automata.md",
+      "references/noise-generation.md",
+      "references/wave-function-collapse.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "save-load": {
+    "when": "Persist game state and handle save format changes.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/save-load",
+    "required": [
+      "references/configfile.md",
+      "references/json-saves.md",
+      "references/save-architecture.md",
+      "references/version-migration.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "2d-essentials": {
+    "when": "Build 2D maps, parallax, lighting and canvas layers.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/2d-essentials",
+    "required": [
+      "references/2d-particles.md",
+      "references/custom-drawing.md",
+      "references/lights-and-shadows.md",
+      "references/parallax.md",
+      "references/tilemap.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "3d-essentials": {
+    "when": "Set up meshes, materials, lights and 3D environments.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/3d-essentials",
+    "required": [
+      "references/common-pitfalls.md",
+      "references/decals.md",
+      "references/environment-and-post.md",
+      "references/fog-recipes.md",
+      "references/global-illumination.md",
+      "references/godot-4.7-additions.md",
+      "references/lod-and-culling.md",
+      "references/materials-and-lighting-recipes.md",
+      "references/renderer-comparison.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "assets-pipeline": {
+    "when": "Configure imports for textures, models and other assets.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/assets-pipeline",
+    "required": [
+      "references/animation-import.md",
+      "references/runtime-resource-loading.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "camera-system": {
+    "when": "Implement camera follow, smoothing and shake.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/camera-system",
+    "required": [
+      "references/camera-zones.md",
+      "references/camera3d-patterns.md",
+      "references/split-screen.md",
+      "references/transitions.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "animation-system": {
+    "when": "Coordinate AnimationPlayer clips and AnimationTree states.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/animation-system",
+    "required": [
+      "references/animation-markers.md",
+      "references/blend-spaces.md",
+      "references/bone-constraints.md",
+      "references/common-pitfalls.md",
+      "references/common-recipes.md",
+      "references/ik-recipes.md",
+      "references/ik-solver-comparison.md",
+      "references/retargeting.md",
+      "references/skeleton-modifiers.md",
+      "references/sprite-animation.md",
+      "references/state-machine-examples.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "tween-animation": {
+    "when": "Animate properties using tweens and callbacks.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/tween-animation",
+    "required": [
+      "references/common-recipes.md",
+      "references/lifecycle.md",
+      "references/looping-and-signals.md",
+      "references/property-tweener-modifiers.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "rendering-pipeline": {
+    "when": "Select a renderer and plan lighting and frame budgets.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/rendering-pipeline",
+    "required": [
+      "references/graphics-settings.md",
+      "references/subviewports.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "shader-basics": {
+    "when": "Write spatial, canvas or visual shaders.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/shader-basics",
+    "required": [
+      "references/2d-shader-recipes.md",
+      "references/3d-shader-recipes.md",
+      "references/compositor-effects.md",
+      "references/post-processing.md",
+      "references/shader-baker.md",
+      "references/stencil-buffer.md",
+      "references/visual-shaders.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "particles-vfx": {
+    "when": "Configure 2D and 3D particle effects.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/particles-vfx",
+    "required": [
+      "references/attractors-and-collision.md",
+      "references/flipbook-animation.md",
+      "references/performance-and-pitfalls.md",
+      "references/process-material-basics.md",
+      "references/subemitters.md",
+      "references/trails.md",
+      "references/vfx-recipes.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "audio-system": {
+    "when": "Route audio buses and control playback and mixing.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/audio-system",
+    "required": [
+      "references/audio-settings.md",
+      "references/interactive-music.md",
+      "references/music-manager.md",
+      "references/sfx-pooling.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-ui": {
+    "when": "Build menus and interfaces with Control nodes and themes.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-ui",
+    "required": [
+      "references/anchors-in-code.md",
+      "references/focus-and-navigation.md",
+      "references/foldable-container.md",
+      "references/signals.md",
+      "references/theme-system.md",
+      "references/ui-patterns.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "hud-system": {
+    "when": "Show health, scores and other in-game indicators.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/hud-system",
+    "required": [
+      "references/damage-numbers.md",
+      "references/interaction-prompts.md",
+      "references/minimap.md",
+      "references/notifications.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "responsive-ui": {
+    "when": "Adapt layout and scaling to different resolutions.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/responsive-ui",
+    "required": [
+      "references/adaptive-layouts.md",
+      "references/dpi-scaling.md",
+      "references/mobile.md",
+      "references/pixel-art-setup.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "localization": {
+    "when": "Translate strings and handle locale changes.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/localization",
+    "required": [
+      "references/csv-plural-context.md",
+      "references/editor-preview.md",
+      "references/locale-formatting.md",
+      "references/rtl-support.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "multiplayer-basics": {
+    "when": "Set up multiplayer peers, RPCs and authority.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/multiplayer-basics",
+    "required": [
+      "references/disconnect-handling.md",
+      "references/enet-setup.md",
+      "references/player-join-flow.md",
+      "references/spawning-networked-objects.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "multiplayer-sync": {
+    "when": "Replicate state and handle latency and interpolation.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/multiplayer-sync",
+    "required": [
+      "references/bandwidth-optimization.md",
+      "references/client-prediction.md",
+      "references/interpolation.md",
+      "references/lag-compensation.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "dedicated-server": {
+    "when": "Build and run a headless game server.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/dedicated-server",
+    "required": [
+      "references/deployment.md",
+      "references/lobby-management.md",
+      "references/match-flow.md",
+      "references/server-config.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot with headless support for server runs",
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "godot"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "web-services": {
+    "when": "Connect a Godot client to HTTP APIs or WebSockets.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/web-services",
+    "required": [
+      "references/downloads-and-uploads.md",
+      "references/rest-client-patterns.md",
+      "references/websocket-client.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "A reachable endpoint for live requests. Use a local test server when possible",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "export-pipeline": {
+    "when": "Configure export presets and distribute game builds.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/export-pipeline",
+    "required": [
+      "references/ci-cd-github-actions.md",
+      "references/distribution-itch-steam.md",
+      "references/steam-release-planning.md",
+      "references/versioning.md",
+      "references/windows-resource-editing.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot with matching export templates",
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "godot"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "web-export": {
+    "when": "Export a Godot game for the browser and configure hosting.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/web-export",
+    "required": [
+      "references/hosting.md",
+      "references/javascript-bridge.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot web export templates and a local HTTP server",
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "godot"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "mobile-development": {
+    "when": "Prepare Android and iOS builds, permissions and lifecycle handling.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/mobile-development",
+    "required": [
+      "references/crash-debugging.md",
+      "references/iap-and-ads.md",
+      "references/plugins.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot export templates and the target platform SDK. Signing needs local credentials",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "xr-development": {
+    "when": "Build VR or AR interactions with OpenXR.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/xr-development",
+    "required": [
+      "references/controllers-and-input.md",
+      "references/godot-4-5-features.md",
+      "references/godot-4-7-features.md",
+      "references/grabbing-objects.md",
+      "references/hand-tracking.md",
+      "references/passthrough.md",
+      "references/spatial-entities.md",
+      "references/xr-ui.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot with OpenXR support and a compatible runtime for device testing",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-code-review": {
+    "when": "Review GDScript or C# for Godot-specific issues.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-code-review",
+    "required": [],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-debugging": {
+    "when": "Diagnose script errors and inspect the running scene.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-debugging",
+    "required": [
+      "references/performance-debugging.md",
+      "references/scene-tree-debugging.md",
+      "references/signal-tracing.md",
+      "references/systematic-method.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot to reproduce runtime problems",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-optimization": {
+    "when": "Profile frame time, draw calls, physics and memory.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-optimization",
+    "required": [
+      "references/cpu-bottlenecks.md",
+      "references/draw-calls.md",
+      "references/memory-management.md",
+      "references/physics-tuning.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot profiler for runtime measurements",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "godot-testing": {
+    "when": "Write and run GUT or gdUnit4 tests.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/godot-testing",
+    "required": [
+      "gdunit4-reference.md",
+      "gut-reference.md",
+      "references/running-tests.md",
+      "references/tdd-workflow.md",
+      "references/testing-patterns.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Godot and GUT or gdUnit4 for test runs",
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "godot"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "beehave": {
+    "when": "Build GDScript behavior trees with Beehave.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/beehave",
+    "required": [
+      "references/custom-nodes.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Beehave addon compatible with the project",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "dialogue-manager": {
+    "when": "Author dialogue files with Dialogue Manager.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/dialogue-manager",
+    "required": [
+      "references/migrating-from-3.md",
+      "references/skippable-mutations.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Dialogue Manager addon compatible with the project",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "limboai": {
+    "when": "Combine behavior trees and hierarchical state machines with LimboAI.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/limboai",
+    "required": [
+      "references/hsm.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "LimboAI addon compatible with the project",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "phantom-camera": {
+    "when": "Set up camera rigs and transitions with Phantom Camera.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/phantom-camera",
+    "required": [
+      "references/follow-modes.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Phantom Camera addon compatible with the project",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "popochiu": {
+    "when": "Build a point-and-click adventure using Popochiu.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/popochiu",
+    "required": [
+      "references/dialogs.md",
+      "references/gui.md",
+      "references/inventory.md",
+      "references/pipeline.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Popochiu addon compatible with the project",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "terrain3d": {
+    "when": "Sculpt and query terrain with Terrain3D.",
+    "repo": "jame581/GodotPrompter",
+    "ref": "c44b1fef14b518d203d1ac6fb47d3d6b0e97dd3b",
+    "path": "skills/terrain3d",
+    "required": [
+      "references/foliage-and-navigation.md",
+      "references/importing-and-bulk-edits.md"
+    ],
+    "author": "Jan Mesarč",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-28",
+    "verified_in_project": false,
+    "requires": "Terrain3D addon compatible with the project",
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  }
+}

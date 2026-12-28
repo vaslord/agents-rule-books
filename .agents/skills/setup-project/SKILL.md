@@ -19,9 +19,9 @@ In the examples, set `SETUP` to the absolute path of this skill's script, `LIB` 
 
 ## Select from the brief
 
-1. Run `python3 "$SETUP" --library "$LIB" profiles` and `python3 "$SETUP" --library "$LIB" catalog`. Inspect the closest profile with `profiles NAME` and only relevant domains with `catalog dev design`, replacing the example names. Prefix each local rule or skill key with its domain.
+1. Run `python3 "$SETUP" --library "$LIB" profiles` and `python3 "$SETUP" --library "$LIB" catalog`. Inspect the closest profile with `profiles NAME` and only relevant domains with `catalog dev web-dev design`, replacing the example names. Prefix each local rule or skill key with its domain.
 2. Use `--profile NAME` when the brief fits. It adds only the profile's default rules. Drop unrelated defaults with `--exclude-rule ID`. Add optional or cross-domain rules with `--rule ID` only for concrete responsibilities. For mixed projects, explicit IDs alone are fine. If nothing fits, make no changes.
-3. Distinguish business logic from service compatibility. Include release, schema, browser, or marketing work only when the project owns it. A React app alone does not require view transitions. A browser flow alone does not require Playwright CLI.
+3. Distinguish business logic from service compatibility. Include release, schema, browser, or marketing work only when the project owns it. A React app alone does not require view transitions. A browser flow alone does not require Playwright CLI. Use `dev` for shared rules, `web-dev` for React and browser workflows, and `game-dev` for Godot. For a Godot project, check the engine version, scripting language and addons. Select individual skills for the actual tasks. Godot web exports belong to `game-dev`.
 4. Choose each skill independently with `--skill ID`. Suggestions are optional. Favor existing capabilities. Use only approved workflows with matching evidence. Check CLI, MCP, network, credentials and paid service requirements against the brief. Skip unrequested external integrations. Ask only when a missing fact materially changes the setup.
 5. For a catalog review, use `catalog dev architecture product --review`. Keep candidate, blocked, and deprecated entries out of all plans and installs. Never fetch them separately to bypass the catalog.
 
@@ -48,7 +48,7 @@ Report the target, selected rules, installed and reused skills, brief reasons, a
 ```sh
 python3 "$SETUP" --library "$LIB" check "$PROJECT"
 python3 "$SETUP" --library "$LIB" restore "$PROJECT" --from-lock "$LOCKFILE"
-python3 "$SETUP" --library "$LIB" update "$PROJECT" --skill dev/playwright-cli
+python3 "$SETUP" --library "$LIB" update "$PROJECT" --skill web-dev/playwright-cli
 ```
 
 - `check` reports local changes or missing files in `drift` and library differences in `outdated`. Investigate before writing. Keep the lock in version control. Runtime tasks need only the project index.

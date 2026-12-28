@@ -1,0 +1,71 @@
+{
+  "vercel-react-best-practices": {
+    "when": "React or Next.js development with concrete performance concerns such as re-renders, waterfalls or bundle size.",
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-best-practices",
+    "required": [
+      "rules",
+      "REFERENCE.md"
+    ],
+    "author": "Vercel",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "vercel-react-view-transitions": {
+    "when": "Implementing React view transitions on a compatible stack. Skip for generic animations.",
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-view-transitions",
+    "required": [
+      "references",
+      "REFERENCE.md"
+    ],
+    "author": "Vercel",
+    "origin": "knowledge-base",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  },
+  "playwright-cli": {
+    "when": "Running browser journeys, inspecting the UI or authoring browser E2E tests with the Playwright CLI.",
+    "repo": "microsoft/playwright-cli",
+    "ref": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+    "path": "skills/playwright-cli",
+    "required": [
+      "references/test-generation.md"
+    ],
+    "requires": "Playwright CLI and a compatible browser",
+    "command": "playwright-cli",
+    "author": "Microsoft",
+    "origin": "explicit-selection",
+    "status": "approved",
+    "reviewed_at": "2026-12-24",
+    "verified_in_project": false,
+    "dependencies": {
+      "mcp": [],
+      "cli": [
+        "playwright-cli"
+      ],
+      "credentials": false,
+      "paid_service": false,
+      "network": false
+    }
+  }
+}

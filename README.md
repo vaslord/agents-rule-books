@@ -13,10 +13,10 @@ For a read-only recommendation, add “Plan only.” Codex interprets the descri
 ```sh
 setup=.agents/skills/setup-project/scripts/setup_project.py
 python3 "$setup" profiles
-python3 "$setup" catalog dev design
+python3 "$setup" catalog dev web-dev design
 python3 "$setup" setup ../storefront \
   --rule dev/testing/e2e --rule design/interface-review \
-  --skill dev/playwright-cli --skill dev/vercel-react-best-practices \
+  --skill web-dev/playwright-cli --skill web-dev/vercel-react-best-practices \
   --skill design/web-design-guidelines
 ```
 
@@ -39,6 +39,7 @@ Choose the closest [profile](profiles/index.json) for the brief. Start from its 
 | [saas](profiles/saas.json) | Acceptance criteria |
 | [backend-api](profiles/backend-api.json) | Test strategy |
 | [microservices](profiles/microservices.json) | Module boundaries and service contracts |
+| [godot](profiles/godot.json) | Verify changes before handoff |
 | [mobile](profiles/mobile.json) | Acceptance criteria |
 | [cli](profiles/cli.json) | Test strategy |
 | [library](profiles/library.json) | Test strategy |
@@ -52,6 +53,23 @@ python3 "$setup" setup ../orders --profile microservices \
 ```
 
 This preview covers service compatibility and safe rollout. A profile never installs suggested skills. Include the full desired rule list when replacing an existing selection. A skills-only run keeps the current rules.
+
+### Game and web development
+
+Use [game-dev](domains/game-dev/SKILLS.md) for Godot and [web-dev](domains/web-dev/SKILLS.md) for React, Next.js and Playwright CLI. Shared testing and delivery rules keep their `dev/` IDs.
+
+For example, preview a scene refactor in a Godot 4 project with GDScript.
+
+```sh
+python3 "$setup" catalog game-dev
+python3 "$setup" setup ../platformer --profile godot \
+  --rule game-dev/godot-scenes \
+  --skill game-dev/scene-organization --skill game-dev/gdscript-patterns
+```
+
+All 60 GodotPrompter skills are optional. The example selects two. Add `--skill game-dev/godot-testing` for GUT or gdUnit4. The installer skips plugin hooks, subagents and global settings. Use `game-dev/web-export` to ship a Godot game to the browser.
+
+Older commands and locks using `dev/playwright-cli`, `dev/vercel-react-best-practices` or `dev/vercel-react-view-transitions` still work with this installer. Existing locks retain their IDs. New selections use `web-dev/`. Refresh standalone copies of `setup-project` before using the new catalogs.
 
 ### When to select domain modeling
 
@@ -70,7 +88,7 @@ Commit the generated `agents-lock.json` with the project. It records the profile
 
 ```sh
 python3 "$setup" check ../storefront
-python3 "$setup" update ../storefront --skill dev/playwright-cli
+python3 "$setup" update ../storefront --skill web-dev/playwright-cli
 python3 "$setup" restore ../storefront-copy --from-lock ../storefront/agents-lock.json
 ```
 
@@ -85,7 +103,9 @@ python3 "$setup" restore ../storefront-copy --from-lock ../storefront/agents-loc
 | --- | --- | --- |
 | [Architecture](domains/architecture/catalog.json) | [Boundaries, domain vocabulary, decisions](domains/architecture/rules) | [Domain modeling](domains/architecture/SKILLS.md) |
 | [Product](domains/product/catalog.json) | [User needs, acceptance criteria, prototyping](domains/product/rules) | [Prototype candidate](domains/product/SKILLS.md) |
-| [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [React and Playwright CLI](domains/dev/SKILLS.md) |
+| [Development](domains/dev/catalog.json) | [Testing](domains/dev/rules/testing), [delivery](domains/dev/rules/delivery), [verification](domains/dev/rules/workflow/verification.md) | [Shared development candidates](domains/dev/SKILLS.md) |
+| [Web development](domains/web-dev/catalog.json) | [React component state](domains/web-dev/rules/react-state.md) | [React and Playwright CLI](domains/web-dev/SKILLS.md) |
+| [Game development](domains/game-dev/catalog.json) | [Godot scene boundaries](domains/game-dev/rules/godot-scenes.md) | [GodotPrompter](domains/game-dev/SKILLS.md) |
 | [Design](domains/design/catalog.json) | [Interface review](domains/design/rules/interface-review.md) | [UI UX Pro Max, Taste Skill, Web Design Guidelines](domains/design/SKILLS.md) |
 | [Copywriting](domains/copywriting/catalog.json) | [Marketing pages](domains/copywriting/rules/page-copy.md) | [Positioning, writing, editing, and interface copy](domains/copywriting/SKILLS.md) |
 | [Documentation](domains/docs/catalog.json) | [User guides](domains/docs/rules/user-guides.md) | [Metabase writing and review skills](domains/docs/SKILLS.md) |
@@ -104,12 +124,13 @@ A **rule** is a short instruction for a recurring task. A **skill** is an option
 
 ### Skill sources and prerequisites
 
-The 15 approved workflows below were reviewed on 2026-12-24. None requires an external MCP server. Some still use online services. A citation in a rule does not add a skill to the installation catalog.
+The manifests list review dates for all 75 approved workflows. None requires an external MCP server. Some still use online services. A citation in a rule does not add a skill to the installation catalog.
 
 | Origin | Installable skills | Runtime requirements |
 | --- | --- | --- |
-| [Vercel](domains/dev/SKILLS.md) | `vercel-react-best-practices`, `vercel-react-view-transitions`, `web-design-guidelines` | React features depend on framework support. UI review uses bundled guidance. |
-| [Microsoft](domains/dev/SKILLS.md) | `playwright-cli` | Browser and Playwright CLI or a compatible local Playwright installation. |
+| [Vercel](domains/web-dev/SKILLS.md) | `vercel-react-best-practices`, `vercel-react-view-transitions`, `web-design-guidelines` | React features depend on framework support. UI review uses bundled guidance. |
+| [Jan Mesarč](domains/game-dev/SKILLS.md) | GodotPrompter v1.19.0, 60 skills | Godot 4. Check the selected language, test framework, addons and export target. |
+| [Microsoft](domains/web-dev/SKILLS.md) | `playwright-cli` | Browser and Playwright CLI or a compatible local Playwright installation. |
 | [UI UX Pro Max](domains/design/SKILLS.md) | `ui-ux-pro-max` | Python 3 for local search. |
 | [Taste Skill](domains/design/SKILLS.md) | `design-taste-frontend`, `taste-copywriting` | Node.js for the design tools. The writing guide works independently. |
 | [Marketing Skills](domains/copywriting/SKILLS.md) | `product-marketing`, `copywriting`, `copy-editing` | Product and audience context. |
@@ -163,7 +184,7 @@ The project index contains only routing instructions and local links. The rule f
 
 ## Evaluate project selection
 
-Use [ten project briefs](evals/project-selection) to test the agent's choices independently of the installer tests.
+Use [twelve project briefs](evals/project-selection) to test the agent's choices independently of the installer tests.
 
 1. Run `python3 evals/score.py --briefs`. Give the agent only the brief text, the library and an empty target per case.
 2. Ask for a preview and save its raw JSON under the case ID, for example `../reports/p1.json`. Keep reports outside the library.
@@ -171,7 +192,7 @@ Use [ten project briefs](evals/project-selection) to test the agent's choices in
 
 ## Maintaining the library
 
-- Register each domain in [catalog.json](catalog.json). Give it a local `catalog.json`, a `rules/` directory, a `SKILLS.md` list, and a `skills.json` manifest. Pin the source revision, check its declared skill name and support files, and record runtime prerequisites. See [the development manifest](domains/dev/skills.json).
+- Register each domain in [catalog.json](catalog.json). Give it a local `catalog.json`, a `rules/` directory, a `SKILLS.md` list, and a `skills.json` manifest. Pin the source revision, check its declared skill name and support files, and record runtime prerequisites. See [the web development manifest](domains/web-dev/skills.json).
 - Keep one task per rule. Use a stable key, a plain task description, and a source for every directive. Follow the [E2E example](domains/dev/rules/testing/e2e.md) for citation syntax. Update the review date after checking the sources.
 - Run `python3 -B -m unittest discover -s tests` to check catalog coverage, references, and project output offline. Recheck external links separately.
 - Check profile defaults, optional rules and suggestions against real tasks. Re-run the project selection evaluation after changing selection guidance.

@@ -13,7 +13,7 @@
   ],
   "forbidden_skills": [
     "copywriting/copy-editing",
-    "dev/playwright-cli"
+    "web-dev/playwright-cli"
   ],
   "max_skills": 1
 }

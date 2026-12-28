@@ -3,6 +3,7 @@
     "product/acceptance"
   ],
   "optional_rules": [
+    "web-dev/react-state",
     "dev/testing/e2e",
     "dev/testing/domain-contracts",
     "dev/delivery/feature-flags",
@@ -13,8 +14,8 @@
     "architecture/decisions"
   ],
   "suggested_skills": [
-    "dev/playwright-cli",
-    "dev/vercel-react-best-practices",
+    "web-dev/playwright-cli",
+    "web-dev/vercel-react-best-practices",
     "design/web-design-guidelines",
     "architecture/domain-modeling"
   ]

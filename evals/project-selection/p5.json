@@ -12,7 +12,7 @@
   "expected_skills": [],
   "forbidden_skills": [
     "product/prototype",
-    "dev/playwright-cli"
+    "web-dev/playwright-cli"
   ],
   "max_skills": 0
 }

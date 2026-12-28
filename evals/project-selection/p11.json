@@ -1,0 +1,22 @@
+{
+  "profile": "godot",
+  "brief": "An existing Godot 4 game. Split reusable scenes, write typed GDScript and verify the change. No C#, browser testing or project scaffolding.",
+  "expected_rules": [
+    "dev/workflow/verification",
+    "game-dev/godot-scenes"
+  ],
+  "forbidden_rules": [
+    "web-dev/react-state",
+    "dev/testing/e2e"
+  ],
+  "expected_skills": [
+    "game-dev/scene-organization",
+    "game-dev/gdscript-patterns"
+  ],
+  "forbidden_skills": [
+    "game-dev/csharp-godot",
+    "game-dev/godot-project-setup",
+    "web-dev/playwright-cli"
+  ],
+  "max_skills": 2
+}
